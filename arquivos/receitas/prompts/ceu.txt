@@ -1,0 +1,9 @@
+Generate one image with your image generation tool.
+
+Photograph of a summer daytime sky, looking slightly up: saturated clear blue with scattered fair-weather cumulus clouds of different sizes, bright white tops with soft gray-blue bases, spread evenly across the whole width, more open blue than cloud. The blue is a little deeper at the top of the image and lighter at the bottom.
+
+Real photograph look: taken with a phone, natural colors, slight grain, not retouched, even exposure from left to right (the same blue at the left edge and at the right edge).
+
+No sun disk, no lens flare, no horizon, no land, no sea, no trees, no buildings, no birds, no planes, no contrails, no text, no watermark.
+
+Very wide panorama, aspect ratio 3:1 (for example 2172x724 pixels).

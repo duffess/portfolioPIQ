@@ -1,0 +1,17 @@
+Generate one image with your image generation tool.
+
+If a reference image is attached, use it only as an art-direction reference (never its animal or its texts).
+
+A poster with a flat, saturated single-color background and a subtle print grain; a dark animal rendered in fine, realistic detail (like a detailed engraving-style illustration with glossy highlights) rising out of flat-colored water drawn with a few thin hand-drawn ripple lines; a large elegant cream script wordmark that interleaves with the animal, part of the word passing behind it and part in front of it. 16:9 landscape (for example 1672x941 pixels).
+
+SUBJECT: the head and neck of a black horse in profile facing right, rising out of flat emerald-green water at the bottom center, mane slightly wet, glossy black coat with fine highlights, calm eye, ears forward.
+
+TYPE: one large script wordmark in warm cream (#F1E7D0), a flowing high-contrast calligraphic script with a big swash capital, reading exactly "Galope" (six letters: G, a, l, o, p, e), set across the middle of the image at a slight upward angle. The start of the word passes behind the horse's neck and the end of the word passes in front of it. No other text anywhere.
+
+COLOR: flat deep emerald green background (#0E7A52), black horse, cream type and cream ripple lines only.
+
+DETAILS: three or four thin cream hand-drawn ripple arcs on the water around the base of the neck. Soft print grain over everything.
+
+COMPOSITION: horse slightly right of center, the tips of the ears near the top edge but inside the image; the wordmark is wider than the horse and stays fully inside the image with a margin on both sides.
+
+No logos, no small text, no watermark, no border.

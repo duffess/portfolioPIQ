@@ -1,0 +1,9 @@
+Generate one image with your image generation tool.
+
+Aerial top-down drone photograph, looking straight down at a tropical shoreline: clear turquoise and teal sea water on the left two thirds of the image, pale warm sand on the right third, the shoreline running diagonally from the top center to the bottom right. Four parallel bands of white foam from small waves rolling toward the sand, with lacy foam patterns, and thin translucent water over the wet sand at the wash line. Deeper teal toward the left edge, lighter aquamarine near the shore.
+
+Real photograph look: midday sun, natural saturated colors, fine detail in the foam, slight sensor noise, taken with a consumer drone, not retouched.
+
+No people, no boats, no umbrellas, no towels, no rocks, no birds, no footprints, no text, no watermark.
+
+Landscape 3:2 (for example 1536x1024 pixels).

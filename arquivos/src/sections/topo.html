@@ -1,0 +1,36 @@
+<!-- a marca (o asterisco) fica aqui uma vez só; as outras peças chamam por <use href="#aster"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="aster" viewBox="0 0 100 100">
+    <path d="M38.5 7.06A5.06 5.06 0 0 1 43.56 2L56.44 2A5.06 5.06 0 0 1 61.5 7.06L61.5 25.69A2.53 2.53 0 0 0 65.3 27.88L81.43 18.57A5.06 5.06 0 0 1 88.35 20.42L94.79 31.58A5.06 5.06 0 0 1 92.93 38.49L86.5 42.21A1.81 1.81 0 0 1 85.19 42.4L48.41 33.85A0.33 0.33 0 0 0 48.17 34.44L93.06 61.47A5.06 5.06 0 0 1 94.83 68.34L88.35 79.58A5.06 5.06 0 0 1 81.43 81.43L65.3 72.12A2.53 2.53 0 0 0 61.5 74.31L61.5 92.94A5.06 5.06 0 0 1 56.44 98L43.56 98A5.06 5.06 0 0 1 38.5 92.94L38.5 74.31A2.53 2.53 0 0 0 34.7 72.12L18.57 81.43A5.06 5.06 0 0 1 11.65 79.58L5.21 68.42A5.06 5.06 0 0 1 7.07 61.51L13.5 57.79A1.81 1.81 0 0 1 14.81 57.6L51.59 66.15A0.33 0.33 0 0 0 51.83 65.56L6.94 38.53A5.06 5.06 0 0 1 5.17 31.66L11.65 20.42A5.06 5.06 0 0 1 18.57 18.57L34.7 27.88A2.53 2.53 0 0 0 38.5 25.69Z"/>
+  </symbol>
+  <symbol id="seta" viewBox="0 0 14 14">
+    <path d="M3.2 10.8 10.6 3.4M4.6 3.2h6.2v6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+  </symbol>
+</svg>
+
+<header class="topo" data-topo>
+  <a class="topo__marca" href="#hero" data-ancora data-topo-item aria-label="Aster, voltar ao início">
+    <svg class="marca topo__astro" viewBox="0 0 100 100" aria-hidden="true"><use href="#aster"/></svg>
+    <span class="topo__nome" data-parte="topo">aster</span>
+  </a>
+
+  <nav class="topo__nav so-desk" aria-label="Principal" data-topo-item data-parte="topo">
+    <a class="rola topo__link is-ativo" href="#hero" data-ancora data-topo-item data-nav="hero"><span class="rola__janela"><span class="rola__txt rola__txt--1">Estúdio</span><span class="rola__txt rola__txt--2" aria-hidden="true">Estúdio</span></span></a>
+    <a class="rola topo__link" href="#manifesto" data-ancora data-topo-item data-nav="manifesto"><span class="rola__janela"><span class="rola__txt rola__txt--1">Manifesto</span><span class="rola__txt rola__txt--2" aria-hidden="true">Manifesto</span></span></a>
+    <a class="rola topo__link" href="#projetos" data-ancora data-topo-item data-nav="projetos"><span class="rola__janela"><span class="rola__txt rola__txt--1">Projetos</span><span class="rola__txt rola__txt--2" aria-hidden="true">Projetos</span></span></a>
+    <a class="rola topo__link" href="#clientes" data-ancora data-topo-item data-nav="clientes"><span class="rola__janela"><span class="rola__txt rola__txt--1">Clientes</span><span class="rola__txt rola__txt--2" aria-hidden="true">Clientes</span></span></a>
+    <a class="rola topo__link" href="#contato" data-ancora data-topo-item data-nav="contato"><span class="rola__janela"><span class="rola__txt rola__txt--1">Contato</span><span class="rola__txt rola__txt--2" aria-hidden="true">Contato</span></span></a>
+    <span class="topo__ponto" aria-hidden="true"></span>
+  </nav>
+
+  <a class="pilula topo__cta so-desk" href="#contato" data-ancora data-topo-item data-parte="topo">
+    <span class="pilula__fundo" aria-hidden="true"></span>
+    <span>Fale com a gente</span>
+    <span class="seta" aria-hidden="true"><svg viewBox="0 0 14 14"><use href="#seta"/></svg><svg viewBox="0 0 14 14"><use href="#seta"/></svg></span>
+  </a>
+
+  <button class="topo__menu so-cel" type="button" data-topo-item data-abre-menu aria-expanded="false" aria-controls="menu" data-parte="topo">
+    <span class="topo__menu-txt">Menu</span>
+    <span class="topo__menu-icone" aria-hidden="true"><i></i><i></i></span>
+  </button>
+</header>

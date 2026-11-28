@@ -1,0 +1,94 @@
+/* Tokens da Aster. As cores são papéis (papel, tinta, noite, claro, acento), nunca o nome da cor: ?tema= troca a
+   paleta inteira. Duas unidades de desenho:
+   --u   a escala de cena (hero, palco, rodapé): 1 px de um quadro de 1440 × 810, acompanha a tela nos dois eixos;
+   --su  a escala de site (seções comuns): 1 px de verdade a partir de 1280 de largura, só encolhe abaixo disso. */
+
+:root {
+  /* paleta "névoa" (padrão): papel cinza claro, tinta quase preta, acento cobalto */
+  --papel: #e8e7e3;
+  --tinta: #1b1b19;
+  --tinta-rgb: 27 27 25;
+  --noite: #111110;
+  --claro: #f1f0eb;
+  --claro-rgb: 241 240 235;
+  --acento: #0065fe;
+  --sobre-acento: #ffffff;
+  --selo: #cbcac6; /* o disco atrás do mascote */
+
+  /* a cor de cada projeto do portfólio (as hastes da vitrine e os detalhes): não muda com o tema */
+  --p-clico: #0065fe;
+  --p-garoa: #d2230a;
+  --p-galope: #046f3f;
+  --p-nado: #8695a0;
+  --p-agulha: #febc01;
+  --p-bruma: #8f5afa;
+
+  --u: min(calc(100vw / 1440), calc(100svh / 810), 2px);
+  --su: min(1px, calc(100vw / 1280));
+  --m: calc(44 * var(--u)); /* margem lateral das cenas */
+  --ms: max(24px, calc(40 * var(--su))); /* margem lateral das seções */
+
+  --serifa: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  /* métricas das duas fontes, em em (o título do hero e o do fecho casam as duas famílias por elas):
+     -caixa = altura das maiúsculas; -base = distância do topo da linha (line-height 1) até a linha de base.
+     Trocou de fonte? Meça de novo e troque estes quatro números; o resto se acerta sozinho. */
+  --serifa-caixa: 0.715;
+  --serifa-base: 0.735;
+  --sans-caixa: 0.686;
+  --sans-base: 0.835;
+
+  /* curvas e tempos da casa (os mesmos do motion, em CSS) */
+  --io: cubic-bezier(0.76, 0, 0.24, 1);
+  --out: cubic-bezier(0.25, 1, 0.5, 1);
+  --in: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-s: 0.45s;
+  --dur-m: 0.85s;
+  --dur-l: 1.3s;
+}
+
+html[data-tema='areia'] {
+  --papel: #ece4d4;
+  --tinta: #211c15;
+  --tinta-rgb: 33 28 21;
+  --noite: #15110d;
+  --claro: #f6f0e3;
+  --claro-rgb: 246 240 227;
+  --acento: #e5321f;
+  --selo: #d5cab4;
+}
+html[data-tema='salvia'] {
+  --papel: #dfe6df;
+  --tinta: #17201b;
+  --tinta-rgb: 23 32 27;
+  --noite: #0d1411;
+  --claro: #eef3ee;
+  --claro-rgb: 238 243 238;
+  --acento: #046f3f;
+  --selo: #c1cdc3;
+}
+html[data-tema='lilas'] {
+  --papel: #e6e3ea;
+  --tinta: #1d1a22;
+  --tinta-rgb: 29 26 34;
+  --noite: #121016;
+  --claro: #f3f0f6;
+  --claro-rgb: 243 240 246;
+  --acento: #8052f2;
+  --selo: #cdc7d7;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --u: calc(100vw / 390);
+    --su: min(1px, calc(100vw / 390));
+    --m: calc(20 * var(--u));
+    --ms: 20px;
+  }
+}
+
+/* superfícies: cada uma diz a cor do texto, do texto de apoio e dos fios */
+.s-papel { --fg: var(--tinta); --fg-2: rgb(var(--tinta-rgb) / 0.62); --fio: rgb(var(--tinta-rgb) / 0.18); --bg: var(--papel); }
+.s-noite { --fg: var(--claro); --fg-2: rgb(var(--claro-rgb) / 0.62); --fio: rgb(var(--claro-rgb) / 0.2); --bg: var(--noite); }
+.s-acento { --fg: var(--sobre-acento); --fg-2: rgb(255 255 255 / 0.74); --fio: rgb(255 255 255 / 0.32); --bg: var(--acento); }

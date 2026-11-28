@@ -1,0 +1,65 @@
+<!-- Fecho: a folha de papel volta por cima da noite, com o topo em arco (a mesma forma da janela do hero); as duas
+     janelas de vídeo reaparecem no título e o mascote atravessa o rodapé andando com a rolagem. -->
+<section class="fecho" id="contato" data-fecho aria-labelledby="fecho-titulo">
+  <div class="fecho__folha s-papel" data-folha>
+    <div class="fecho__cont">
+      <h2 class="fecho__titulo" id="fecho-titulo" data-revela-grupo>
+        <span class="ft ft--1">
+          <span class="ft__t serifa" data-revela="h">Vamos desenhar</span>
+          <span class="janela janela--arco ft__janela" aria-hidden="true" data-revela="janela">
+            <video class="janela__video" muted loop playsinline preload="none" poster="/img/hero-mar.webp" width="560" height="400" data-video-eco>
+              <source src="/video/hero-mar.mp4" type="video/mp4">
+            </video>
+          </span>
+        </span>
+        <span class="ft ft--2">
+          <span class="janela janela--faixa ft__janela" aria-hidden="true" data-revela="janela">
+            <video class="janela__video" muted loop playsinline preload="none" poster="/img/hero-ceu.webp" width="640" height="336" data-video-eco>
+              <source src="/video/hero-ceu.mp4" type="video/mp4">
+            </video>
+          </span>
+          <span class="ft__t sans" data-revela="h">a sua marca?</span>
+        </span>
+      </h2>
+
+      <div class="fecho__lado" data-revela-grupo>
+        <p class="corpo" data-revela="p">Conte o que você está construindo. A primeira conversa é com quem vai desenhar o projeto, e a resposta chega em até dois dias úteis.</p>
+        <a class="fecho__email" href="mailto:ola@aster.exemplo" data-revela="ctn">
+          <span class="fecho__email-txt">ola@aster.exemplo</span>
+          <span class="fecho__email-fio" aria-hidden="true"></span>
+        </a>
+        <a class="pilula pilula--cheia fecho__cta" href="mailto:ola@aster.exemplo?subject=Projeto%20novo" data-revela="ctn">
+          <span class="pilula__fundo" aria-hidden="true"></span>
+          <span>Agendar uma conversa</span>
+          <span class="seta" aria-hidden="true"><svg viewBox="0 0 14 14"><use href="#seta"/></svg><svg viewBox="0 0 14 14"><use href="#seta"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <footer class="rodape">
+      <div class="rodape__linhas">
+        <nav class="rodape__col" aria-label="Rodapé">
+          <a class="rola" href="#manifesto" data-ancora><span class="rola__janela"><span class="rola__txt rola__txt--1">Manifesto</span><span class="rola__txt rola__txt--2" aria-hidden="true">Manifesto</span></span></a>
+          <a class="rola" href="#projetos" data-ancora><span class="rola__janela"><span class="rola__txt rola__txt--1">Projetos</span><span class="rola__txt rola__txt--2" aria-hidden="true">Projetos</span></span></a>
+          <a class="rola" href="#clientes" data-ancora><span class="rola__janela"><span class="rola__txt rola__txt--1">Clientes</span><span class="rola__txt rola__txt--2" aria-hidden="true">Clientes</span></span></a>
+        </nav>
+        <div class="rodape__col">
+          <a class="rola" href="#" rel="noopener"><span class="rola__janela"><span class="rola__txt rola__txt--1">Instagram</span><span class="rola__txt rola__txt--2" aria-hidden="true">Instagram</span></span></a>
+          <a class="rola" href="#" rel="noopener"><span class="rola__janela"><span class="rola__txt rola__txt--1">Behance</span><span class="rola__txt rola__txt--2" aria-hidden="true">Behance</span></span></a>
+          <a class="rola" href="#" rel="noopener"><span class="rola__janela"><span class="rola__txt rola__txt--1">LinkedIn</span><span class="rola__txt rola__txt--2" aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+        <p class="rodape__col rodape__nota">Atendemos de segunda a sexta,<br>das 9h às 18h.</p>
+        <div class="rodape__col rodape__fim">
+          <p>© 2026 Aster Estúdio de Design</p>
+          <a class="rola" href="#hero" data-ancora><span class="rola__janela"><span class="rola__txt rola__txt--1">Voltar ao topo ↑</span><span class="rola__txt rola__txt--2" aria-hidden="true">Voltar ao topo ↑</span></span></a>
+        </div>
+      </div>
+
+      <div class="rodape__nome" aria-hidden="true" data-nome-gigante>
+        <img class="rodape__mascote" src="/img/mascote.webp" alt="" width="520" height="500" loading="lazy" decoding="async" data-andarilho>
+        <svg class="marca rodape__astro" viewBox="0 0 100 100" data-gira-rolagem><use href="#aster"/></svg>
+        <span class="rodape__letras">aster</span>
+      </div>
+    </footer>
+  </div>
+</section>

@@ -1,0 +1,97 @@
+/* Tokens da Aster. As cores são papéis (papel, tinta, noite, claro, acento), nunca o nome da cor: ?tema= troca a
+   paleta inteira. Duas unidades de desenho:
+   --u   a escala de cena (hero, palco, rodapé): 1 px de um quadro de 1440 × 810, acompanha a tela nos dois eixos;
+   --su  a escala de site (seções comuns): 1 px de verdade a partir de 1280 de largura, só encolhe abaixo disso. */
+
+:root {
+  /* paleta piq. (rota Lambe): papel, tinta, ácido. O ácido é ação e nunca vira texto sobre o papel. */
+  --papel: #f2f1ea;
+  --tinta: #121211;
+  --tinta-rgb: 18 18 17;
+  --noite: #101010; /* a mesma do topo do cartaz em destaque: não há emenda */
+  --claro: #f2f1ea;
+  --claro-rgb: 242 241 234;
+  --acento: #c8ff2e;
+  --sobre-acento: #121211; /* texto em cima do ácido é sempre tinta */
+  --xerox: #8a8a82;
+  --selo: #121211; /* o disco atrás do Pingo */
+
+  /* a cor de cada projeto do portfólio (as hastes da vitrine e os detalhes): não muda com o tema */
+  --p-clico: #101010; /* o topo chapado do cartaz em destaque (o lambe) */
+  --p-garoa: #d0171d; /* MARRA: o vermelho da faixa */
+  --p-galope: #8b2332; /* Aury Lopes Jr.: o bordô do botão */
+  --p-nado: #1f2b5e; /* Navalha: o azul do poste de barbeiro */
+  --p-agulha: #c9a46a; /* Laranjeira Vaz: o dourado do ponto */
+  --p-bruma: #e6e2db; /* Ombra: o papel do ateliê */
+
+  --u: min(calc(100vw / 1440), calc(100svh / 810), 2px);
+  --su: min(1px, calc(100vw / 1280));
+  --m: calc(44 * var(--u)); /* margem lateral das cenas */
+  --ms: max(24px, calc(40 * var(--su))); /* margem lateral das seções */
+
+  /* as duas "vozes" do kit viram dois pesos da Unbounded: leve (300) e pesada (800) */
+  --serifa: 'Unbounded', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Unbounded', 'Helvetica Neue', Arial, sans-serif;
+  --selo-fonte: 'Astralys', 'Unbounded', sans-serif; /* rótulos e pílulas: só caixa alta */
+  /* métricas das duas fontes, em em (o título do hero e o do fecho casam as duas famílias por elas):
+     -caixa = altura das maiúsculas; -base = distância do topo da linha (line-height 1) até a linha de base.
+     Trocou de fonte? Meça de novo e troque estes quatro números; o resto se acerta sozinho. */
+  --serifa-caixa: 0.75;
+  --serifa-base: 0.875;
+  --sans-caixa: 0.75;
+  --sans-base: 0.875;
+
+  /* curvas e tempos da casa (os mesmos do motion, em CSS) */
+  --io: cubic-bezier(0.76, 0, 0.24, 1);
+  --out: cubic-bezier(0.25, 1, 0.5, 1);
+  --in: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-s: 0.45s;
+  --dur-m: 0.85s;
+  --dur-l: 1.3s;
+}
+
+html[data-tema='areia'] {
+  --papel: #ece4d4;
+  --tinta: #211c15;
+  --tinta-rgb: 33 28 21;
+  --noite: #15110d;
+  --claro: #f6f0e3;
+  --claro-rgb: 246 240 227;
+  --acento: #e5321f;
+  --selo: #d5cab4;
+}
+html[data-tema='salvia'] {
+  --papel: #dfe6df;
+  --tinta: #17201b;
+  --tinta-rgb: 23 32 27;
+  --noite: #0d1411;
+  --claro: #eef3ee;
+  --claro-rgb: 238 243 238;
+  --acento: #046f3f;
+  --selo: #c1cdc3;
+}
+html[data-tema='lilas'] {
+  --papel: #e6e3ea;
+  --tinta: #1d1a22;
+  --tinta-rgb: 29 26 34;
+  --noite: #121016;
+  --claro: #f3f0f6;
+  --claro-rgb: 243 240 246;
+  --acento: #8052f2;
+  --selo: #cdc7d7;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --u: calc(100vw / 390);
+    --su: min(1px, calc(100vw / 390));
+    --m: calc(20 * var(--u));
+    --ms: 20px;
+  }
+}
+
+/* superfícies: cada uma diz a cor do texto, do texto de apoio e dos fios */
+.s-papel { --fg: var(--tinta); --fg-2: rgb(var(--tinta-rgb) / 0.62); --fio: rgb(var(--tinta-rgb) / 0.18); --bg: var(--papel); }
+.s-noite { --fg: var(--claro); --fg-2: rgb(var(--claro-rgb) / 0.62); --fio: rgb(var(--claro-rgb) / 0.2); --bg: var(--noite); }
+.s-acento { --fg: var(--sobre-acento); --fg-2: rgb(var(--tinta-rgb) / 0.72); --fio: rgb(var(--tinta-rgb) / 0.3); --bg: var(--acento); }

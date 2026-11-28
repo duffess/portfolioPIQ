@@ -1,0 +1,80 @@
+/* Clientes: título em duas vozes e as marcas numa grade de células com fio fino. Mesma noite da vitrine (a cor é
+   chapada nas duas, sem brilho nem vinheta: não há emenda entre elas). */
+
+.clientes {
+  position: relative;
+  background: var(--noite);
+  color: var(--claro);
+  padding: calc(120 * var(--su)) var(--ms) calc(140 * var(--su));
+}
+.clientes__cont { max-width: 1200px; margin-inline: auto; }
+.clientes__topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, calc(430 * var(--su)));
+  align-items: end;
+  gap: calc(40 * var(--su));
+  margin-bottom: calc(52 * var(--su));
+}
+.clientes__texto { color: rgb(var(--claro-rgb) / 0.72); }
+
+.clientes__grade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--fio);
+  border-left: 1px solid var(--fio);
+}
+.cel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(168 * var(--su));
+  border-right: 1px solid var(--fio);
+  border-bottom: 1px solid var(--fio);
+  overflow: clip;
+  color: var(--claro);
+  transition: background-color var(--dur-m) var(--ease);
+}
+.cel__setor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(18 * var(--su));
+  text-align: center;
+  color: rgb(var(--claro-rgb) / 0.6);
+  transform: translateY(260%);
+  transition: transform var(--dur-m) var(--io);
+}
+.lg { display: inline-flex; align-items: center; gap: 0.36em; line-height: 1; white-space: nowrap; transition: transform var(--dur-m) var(--io); }
+.lg svg { width: 0.9em; height: 0.9em; flex: none; }
+:where(html:not(.is-scrolling):not(.toque)) .cel:hover, .cel:focus-visible, .cel.is-tocado { background-color: rgb(var(--claro-rgb) / 0.055); }
+:where(html:not(.is-scrolling):not(.toque)) .cel:hover .lg, .cel:focus-visible .lg, .cel.is-tocado .lg { transform: translateY(calc(-13 * var(--su))); }
+:where(html:not(.is-scrolling):not(.toque)) .cel:hover .cel__setor, .cel:focus-visible .cel__setor, .cel.is-tocado .cel__setor { transform: translateY(0); }
+.cel:active .lg { transform: translateY(calc(-13 * var(--su))) scale(0.95); }
+.cel:focus-visible { outline: 1.5px solid var(--claro); outline-offset: -5px; }
+
+/* as oito marcas de exemplo, cada uma com a sua voz (as duas famílias da página, em larguras e pesos diferentes) */
+.lg--clico { font: 800 calc(31 * var(--su)) / 1 var(--sans); letter-spacing: -0.05em; }
+.lg--garoa { font: 500 calc(30 * var(--su)) / 1 var(--serifa); letter-spacing: 0.14em; text-transform: uppercase; margin-right: -0.14em; }
+.lg--galope { font: italic 500 calc(39 * var(--su)) / 1 var(--serifa); letter-spacing: -0.02em; }
+.lg--nado { font: 800 calc(22 * var(--su)) / 1 var(--sans); font-stretch: 125%; letter-spacing: 0.3em; text-transform: uppercase; margin-right: -0.3em; }
+.lg--agulha { font: 900 calc(36 * var(--su)) / 1 var(--sans); font-stretch: 62%; letter-spacing: 0.02em; text-transform: uppercase; }
+.lg--bruma { font: 300 calc(31 * var(--su)) / 1 var(--serifa); letter-spacing: 0.3em; margin-right: -0.3em; }
+.lg--tilia { font: 600 calc(33 * var(--su)) / 1 var(--serifa); letter-spacing: -0.01em; }
+.lg--mirante { font: 500 calc(18 * var(--su)) / 1 var(--sans); font-stretch: 112%; letter-spacing: 0.36em; text-transform: uppercase; margin-right: -0.36em; padding: 0.7em 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
+
+@media (max-width: 899px) {
+  .clientes { padding: 88px 20px 96px; }
+  .clientes__topo { grid-template-columns: 1fr; gap: 22px; margin-bottom: 36px; }
+  .clientes__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cel { height: 116px; }
+  .cel__setor { bottom: 12px; }
+  .lg--clico { font-size: 26px; }
+  .lg--garoa { font-size: 24px; }
+  .lg--galope { font-size: 32px; }
+  .lg--nado { font-size: 18px; }
+  .lg--agulha { font-size: 30px; }
+  .lg--bruma { font-size: 25px; }
+  .lg--tilia { font-size: 28px; }
+  .lg--mirante { font-size: 14px; }
+  :where(html:not(.is-scrolling):not(.toque)) .cel:hover .lg, .cel:focus-visible .lg, .cel.is-tocado .lg { transform: translateY(-9px); }
+}

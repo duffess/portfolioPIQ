@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>piq. · Site sob medida pro seu negócio</title>
+  <meta name="description" content="piq. (se fala pique): a Isabela e o Guilherme desenham e programam sites sob medida para negócio local, ligados direto no WhatsApp. Brasil todo.">
+  <meta name="theme-color" content="#f2f1ea">
+  <link rel="icon" href="/marca.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. O tema (?tema=) e a cor de fundo ligam aqui, antes de qualquer arquivo;
+       a folha do site vem em <link> (segura a pintura até chegar), nunca pelo JS -->
+  <script>
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search);
+      var temas = { nevoa: '#f2f1ea', areia: '#ece4d4', salvia: '#dfe6df', lilas: '#e6e3ea' };
+      var t = q.get('tema');
+      if (!temas[t]) t = 'nevoa';
+      d.dataset.tema = t;
+      d.style.backgroundColor = temas[t];
+      d.classList.add('js');
+      if (matchMedia('(hover: none)').matches) d.classList.add('toque');
+      if (q.has('pronto') || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('sem-entrada');
+      // se o JS não subir em 4 s, o que espera a entrada aparece do jeito normal
+      setTimeout(function () { if (!window.__asterVivo) d.classList.remove('js'); }, 4000);
+    })();
+  </script>
+  <style>
+    body { margin: 0; }
+    /* nada de transição no primeiro quadro: a trava sai depois de dois quadros (main.js) */
+    html:not(.assentou) *, html:not(.assentou) *::before, html:not(.assentou) *::after { transition: none !important; }
+    /* o que entra pelo motion nasce escondido (só com JS); a marca do topo fica à vista desde a primeira pintura */
+    .js [data-parte], .js [data-revela] { visibility: hidden; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+  <link rel="preload" as="image" href="/img/hero-ceu.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/img/hero-mar.webp" fetchpriority="high">
+</head>
+<body>
+  <!-- @secao topo -->
+  <main id="conteudo">
+    <!-- @secao hero -->
+    <!-- @secao palco -->
+    <!-- @secao como -->
+    <!-- @secao fecho -->
+  </main>
+  <!-- @secao menu -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+Generate one image with your image generation tool.
+
+If a reference image is attached, use it only as an art-direction reference (never its person, its brand or its texts).
+
+A sports campaign key visual: a cold steel-gray duotone photograph with heavy dithered film grain and blown-out highlights, an extreme close-up of an athlete's head cropped by the frame; a clean graphic overlay of thin white concentric circles and one long thin diagonal line; a vertical frosted-glass panel covering the right third of the image, blurring what is behind it; a small white wordmark in the exact center of the circles; tiny technical captions in the corners. 16:9 landscape (for example 1672x941 pixels).
+
+SUBJECT: extreme close-up, in profile facing right, of a competitive swimmer just out of the water, wearing a smooth silicone swim cap and mirrored racing goggles; water drops on the skin, on the cap and on the lenses; the mirrored lens reflects the lane ropes of a pool. The head fills the left two thirds of the image and is cropped by the top and left edges.
+
+GRAPHICS: two thin white concentric circles centered on the goggle lens (the larger one reaching almost the full height of the image), one long thin white diagonal line crossing the circles from lower left to upper right, and a vertical frosted-glass panel covering the right 30% of the image.
+
+TYPE: in the exact center of the circles, a small white wordmark in a wide, heavy, geometric sans-serif reading exactly "NADO" (four capital letters: N, A, D, O). In the top-left corner and in the bottom-right corner, a tiny white caption reading exactly "NADO™". No other text anywhere.
+
+COLOR: cold steel blue-gray duotone only (from deep slate #2B3A44 to icy white), no warm colors.
+
+No other logos, no watermark, no border.

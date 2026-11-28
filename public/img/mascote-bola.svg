@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" role="img" aria-label="Pingo virou o ponto"><title>Pingo virou o ponto</title><defs><filter id="adesivo" x="-20%" y="-20%" width="140%" height="140%">
+<feMorphology in="SourceAlpha" operator="dilate" radius="14" result="g"/>
+<feFlood flood-color="#F2F1EA"/><feComposite in2="g" operator="in" result="borda"/>
+<feOffset in="g" dx="6" dy="8" result="sombra0"/><feFlood flood-color="#121211" flood-opacity=".18"/><feComposite in2="sombra0" operator="in" result="sombra"/>
+<feMerge><feMergeNode in="sombra"/><feMergeNode in="borda"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#adesivo)"><circle cx="200" cy="200" r="120" fill="#C8FF2E" stroke="#121211" stroke-width="10"/><rect x="163" y="160" width="18" height="46" rx="9" fill="#121211"/><rect x="219" y="160" width="18" height="46" rx="9" fill="#121211"/><path d="M178 240 Q200 260 222 240" stroke="#121211" stroke-width="9" fill="none" stroke-linecap="round"/></g></svg>

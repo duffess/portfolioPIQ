@@ -1,0 +1,15 @@
+Generate one image with your image generation tool.
+
+If a reference image is attached, use it only as an art-direction reference (never its character or its texts).
+
+A fashion poster in the style of a 1990s fashion magazine, hand-painted in gouache and airbrush with visible paper texture: one figure dressed head to toe in a single saturated color, sitting low and facing the viewer, on a warm off-white paper background with a hard cast shadow on the ground; one giant classical serif word in the same color set behind the figure, partly hidden by it. 16:9 landscape (for example 1672x941 pixels).
+
+SUBJECT: a person crouching low, facing the camera, knees apart, forearms resting on the knees, hands loosely together, wearing a glossy vermilion-red hooded raincoat with the hood up and the drawstrings pulled, wide red waterproof trousers gathered at the ankles, chunky red rubber rain boots and red rubber gloves. The face is completely hidden in the deep shadow of the hood (no facial features visible). Glossy wet highlights and folds painted with confident brushwork; a few raindrops beading on the coat.
+
+TYPE: behind the figure, one giant word in a high-contrast classical serif typeface, in the same vermilion red, spanning almost the full width of the image: "GAROA" (exactly five capital letters: G, A, R, O, A). The figure sits in front of the middle of the word and hides part of the letter R. No other text anywhere.
+
+COLOR: only vermilion red (#E8261C), darker red shadows, a little black inside the hood, and the warm off-white paper (#F2EEE4). Hard dark cast shadow on the ground to the lower left of the figure.
+
+COMPOSITION: figure centered, occupying about 80% of the image height, feet near the bottom edge; generous off-white margins on the left and right; the tops of the letters stay inside the image.
+
+No logos, no monograms, no small text, no watermark, no border.

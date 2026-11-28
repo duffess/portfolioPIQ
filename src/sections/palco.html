@@ -1,0 +1,99 @@
+<!-- O palco: uma tela presa em que três camadas se sucedem com a rolagem.
+     1) o manifesto, no papel (as imagens dos projetos seguem o cursor);
+     2) o cartaz em destaque entra da esquerda para a direita até cobrir a tela, com o nome do projeto;
+     3) o cartaz recua até virar a tela do meio da vitrine, e a fila de projetos passa por dentro da palavra.
+     As âncoras #manifesto e #projetos são marcos de rolagem dentro do palco (palco.js). -->
+<section class="palco" data-cena data-palco aria-label="Manifesto e projetos">
+  <span class="palco__ancora" id="manifesto" data-ancora-em="0.02"></span>
+  <span class="palco__ancora" id="projetos" data-ancora-em="vitrine"></span>
+
+  <div class="palco__tela">
+    <!-- 1 · manifesto -->
+    <div class="manifesto s-papel" data-manifesto>
+      <h2 class="manifesto__frase" aria-label="O site existe pro seu cliente chamar">
+        <span class="mf mf--1" data-parte="h" aria-hidden="true">o site existe</span>
+        <span class="mf mf--2" data-parte="h" aria-hidden="true">pro seu <span class="mf__quebra"></span>cliente</span>
+        <span class="mf mf--3" data-parte="h" aria-hidden="true">chamar</span>
+      </h2>
+
+      <div class="manifesto__selecao" data-parte="ctn">
+        <p class="rotulo manifesto__rotulo">( projetos selecionados )</p>
+        <ul class="manifesto__miniaturas">
+          <li><a class="mini" href="#projetos" data-ancora data-projeto="clico" aria-label="Ver o projeto piq."><img src="/img/p-clico-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></a></li>
+          <li><a class="mini" href="#projetos" data-ancora data-projeto="garoa" aria-label="Ver o projeto MARRA"><img src="/img/p-garoa-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></a></li>
+          <li><a class="mini" href="#projetos" data-ancora data-projeto="galope" aria-label="Ver o projeto Aury Lopes Jr."><img src="/img/p-galope-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></a></li>
+          <li><a class="mini" href="#projetos" data-ancora data-projeto="nado" aria-label="Ver o projeto Navalha"><img src="/img/p-nado-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></a></li>
+        </ul>
+      </div>
+
+      <!-- as imagens que seguem o cursor (rastro.js): só com o movimento do mouse ou o toque, nunca com a rolagem -->
+      <div class="rastro" data-rastro aria-hidden="true">
+        <img class="rastro__img" src="/img/r-1.webp" alt="" width="471" height="560" loading="lazy" decoding="async">
+        <img class="rastro__img" src="/img/r-2.webp" alt="" width="471" height="560" loading="lazy" decoding="async">
+        <img class="rastro__img" src="/img/r-3.webp" alt="" width="506" height="560" loading="lazy" decoding="async">
+        <img class="rastro__img" src="/img/r-4.webp" alt="" width="560" height="273" loading="lazy" decoding="async">
+        <img class="rastro__img" src="/img/r-5.webp" alt="" width="560" height="329" loading="lazy" decoding="async">
+        <img class="rastro__img" src="/img/r-6.webp" alt="" width="560" height="220" loading="lazy" decoding="async">
+        <img class="rastro__img" src="/img/r-7.webp" alt="" width="560" height="163" loading="lazy" decoding="async">
+        <img class="rastro__img" src="/img/r-8.webp" alt="" width="560" height="224" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <!-- 3 · vitrine (fica por baixo do cartaz até ele recuar) -->
+    <div class="vitrine s-noite" data-vitrine>
+      <h2 class="so-leitor">Projetos</h2>
+      <div class="vitrine__camera" data-camera>
+        <p class="vitrine__palavra" aria-hidden="true">
+          <span class="vp vp--a">projet</span>
+          <span class="vp__vaga" data-vaga></span>
+          <span class="vp vp--b">s</span>
+        </p>
+        <!-- a fila: duas telas repetidas antes e três depois, para a coluna nunca mostrar ponta vazia -->
+        <div class="vitrine__janela">
+        <ul class="vitrine__fila" data-fila>
+          <li class="tela tela--eco" style="--cor: var(--p-agulha); --haste-cor: var(--acento)" aria-hidden="true"><span class="tela__img"><img src="/img/p-agulha-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span></li>
+          <li class="tela tela--eco" style="--cor: var(--p-bruma); --haste-cor: var(--p-garoa)" aria-hidden="true"><span class="tela__img"><img src="/img/p-bruma-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span></li>
+          <li class="tela" style="--cor: var(--p-clico); --haste-cor: var(--acento)" data-tela data-nome="piq." data-oque="Identidade, site e campanha"><button class="tela__img" type="button" aria-label="piq.: identidade, site e campanha"><img src="/img/p-clico-640.webp" alt="Cartaz em ácido sobre preto: uma mão passa o rolo de cola num lambe com o Pingo" width="640" height="360" loading="lazy" decoding="async"></button></li>
+          <li class="tela" style="--cor: var(--p-garoa); --haste-cor: var(--p-bruma)" data-tela data-nome="MARRA" data-oque="Site · moda carioca"><button class="tela__img" type="button" aria-label="MARRA: site · moda carioca"><img src="/img/p-garoa-640.webp" alt="Primeira tela do site da MARRA: “Vira quem tu é” ao lado de um retrato com uma faixa vermelha nos olhos" width="640" height="360" loading="lazy" decoding="async"></button></li>
+          <li class="tela" style="--cor: var(--p-galope); --haste-cor: var(--p-agulha)" data-tela data-nome="Aury Lopes Jr." data-oque="Site · processo penal"><button class="tela__img" type="button" aria-label="Aury Lopes Jr.: site · processo penal"><img src="/img/p-galope-640.webp" alt="Primeira tela do site de Aury Lopes Jr.: “Defesa penal” com a fachada de um tribunal" width="640" height="360" loading="lazy" decoding="async"></button></li>
+          <li class="tela" style="--cor: var(--p-nado); --haste-cor: var(--p-garoa)" data-tela data-nome="Navalha" data-oque="Site conceito · barbearia"><button class="tela__img" type="button" aria-label="Navalha: site conceito · barbearia"><img src="/img/p-nado-640.webp" alt="Primeira tela do site conceito da Navalha: o nome gigante e o selo “agendar no zap”" width="640" height="360" loading="lazy" decoding="async"></button></li>
+          <li class="tela" style="--cor: var(--p-agulha); --haste-cor: var(--acento)" data-tela data-nome="Laranjeira Vaz" data-oque="Site conceito · advocacia"><button class="tela__img" type="button" aria-label="Laranjeira Vaz: site conceito · advocacia"><img src="/img/p-agulha-640.webp" alt="Primeira tela do site conceito da Laranjeira Vaz: “Todo conflito merece um ponto final”" width="640" height="360" loading="lazy" decoding="async"></button></li>
+          <li class="tela" style="--cor: var(--p-bruma); --haste-cor: var(--p-garoa)" data-tela data-nome="Ombra" data-oque="Site conceito · ótica"><button class="tela__img" type="button" aria-label="Ombra: site conceito · ótica"><img src="/img/p-bruma-640.webp" alt="Primeira tela do site conceito da Ombra: um óculos dourado sobre o nome" width="640" height="360" loading="lazy" decoding="async"></button></li>
+          <li class="tela tela--eco" style="--cor: var(--p-clico); --haste-cor: var(--acento)" aria-hidden="true"><span class="tela__img"><img src="/img/p-clico-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span></li>
+          <li class="tela tela--eco" style="--cor: var(--p-garoa); --haste-cor: var(--p-bruma)" aria-hidden="true"><span class="tela__img"><img src="/img/p-garoa-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span></li>
+          <li class="tela tela--eco" style="--cor: var(--p-galope); --haste-cor: var(--p-agulha)" aria-hidden="true"><span class="tela__img"><img src="/img/p-galope-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span></li>
+        </ul>
+        </div>
+      </div>
+
+      <div class="vitrine__lado" data-lado>
+        <p class="vitrine__nome" aria-live="polite"><span class="troca" data-troca="nome"><span class="troca__txt">piq.</span></span></p>
+        <p class="rotulo vitrine__oque"><span class="troca" data-troca="oque"><span class="troca__txt">Identidade, site e campanha</span></span></p>
+        <a class="pilula pilula--cheia vitrine__cta" href="https://wa.me/5521992217782?text=Oi!%20Vim%20pelo%20site%20da%20piq." target="_blank" rel="noopener" data-whatsapp>
+          <span class="pilula__fundo" aria-hidden="true"></span>
+          <span>Quero um projeto assim</span>
+          <span class="seta" aria-hidden="true"><svg viewBox="0 0 14 14"><use href="#seta"/></svg><svg viewBox="0 0 14 14"><use href="#seta"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 2 · o cartaz em destaque: entra pela esquerda, cobre a tela e depois recua até a vaga da vitrine -->
+    <span class="destaque-hastes" data-hastes aria-hidden="true"></span>
+    <div class="destaque" data-destaque>
+      <div class="destaque__quadro" data-quadro>
+        <img class="destaque__img" data-destaque-img src="/img/p-clico-1672.webp" srcset="/img/p-clico-1672.webp 1672w, /img/p-clico-2880.webp 2880w" sizes="100vw" alt="" width="1672" height="941" decoding="async">
+        <span class="destaque__grao"></span>
+      </div>
+    </div>
+
+    <!-- o nome do projeto por cima do cartaz em tela cheia (entra e sai por tempo, em marcos da rolagem) -->
+    <div class="caso s-noite" data-caso>
+      <p class="rotulo caso__esq" data-parte="p">( projeto em destaque )<br>2026</p>
+      <div class="caso__meio">
+        <p class="caso__nome" data-parte="h">piq.</p>
+        <p class="caso__frase" data-parte="p">A nossa própria marca: identidade, site e campanha, feitos do zero pela dupla que vai fazer o seu.</p>
+      </div>
+      <p class="rotulo caso__dir" data-parte="p">piq.<br>( identidade · site · campanha )</p>
+    </div>
+  </div>
+</section>

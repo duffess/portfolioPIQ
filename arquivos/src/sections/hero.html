@@ -1,0 +1,50 @@
+<section class="hero s-papel" id="hero" data-cena aria-labelledby="hero-titulo">
+  <h1 class="so-leitor" id="hero-titulo">Aster, um estúdio de design autoral para marcas com algo a dizer</h1>
+
+  <div class="hero__cena">
+    <!-- o título é um desenho de quatro linhas: serifa, serifa, sans, serifa; as duas janelas são vídeos em loop e
+         o mascote pisa na linha de cima. Para trocar as palavras, basta trocar o texto de cada .hl__t
+         (a .hl__m em volta é a máscara de onde a linha sobe na abertura) -->
+    <div class="hero__titulo">
+      <span class="hl hl--1" data-linha>
+        <span class="hl__m"><span class="hl__t" data-parte="h" aria-hidden="true">Um</span></span>
+        <span class="janela janela--arco" data-janela="arco" data-parte="janela" aria-hidden="true">
+          <video class="janela__video" muted loop playsinline autoplay preload="auto" poster="/img/hero-mar.webp" width="560" height="400">
+            <source src="/video/hero-mar.mp4" type="video/mp4">
+          </video>
+        </span>
+      </span>
+      <span class="hl hl--2" data-linha>
+        <span class="hl__m"><span class="hl__t" data-parte="h" aria-hidden="true">Estúdio</span></span>
+      </span>
+      <span class="hl hl--3" data-linha>
+        <span class="janela janela--faixa" data-janela="faixa" data-parte="janela" aria-hidden="true">
+          <video class="janela__video" muted loop playsinline autoplay preload="auto" poster="/img/hero-ceu.webp" width="640" height="336">
+            <source src="/video/hero-ceu.mp4" type="video/mp4">
+          </video>
+        </span>
+        <span class="hl__m"><span class="hl__t hl__t--sans" data-parte="h" aria-hidden="true">de design</span></span>
+      </span>
+      <span class="hl hl--4" data-linha>
+        <span class="hl__m"><span class="hl__t" data-parte="h" aria-hidden="true">autoral</span></span>
+        <span class="hero__legenda rotulo" data-parte="p" aria-hidden="true">para marcas<br>com algo<br>a dizer</span>
+        <span class="selo-vaga" data-parte="selo">
+          <button class="selo" type="button" data-selo aria-label="Mascote da Aster: clique para ele dar uma volta">
+            <span class="selo__disco"></span>
+            <img class="selo__mascote" src="/img/mascote.webp" alt="" width="520" height="500" decoding="async">
+          </button>
+        </span>
+      </span>
+    </div>
+  </div>
+
+  <!-- a apresentação fica na primeira tela, logo abaixo do título: o asterisco ocupa o recuo da primeira linha -->
+  <div class="hero__intro">
+    <svg class="marca hero__astro" viewBox="0 0 100 100" aria-hidden="true" data-parte="ctn" data-gira><use href="#aster"/></svg>
+    <p class="corpo hero__lede" data-parte="p">A Aster é um estúdio de design independente. Criamos marcas, sites e campanhas para empresas que têm algo a dizer, do primeiro rabisco ao último pixel. Somos poucos, de propósito: quem conversa com você é quem desenha o projeto.</p>
+    <a class="seta-link" href="#manifesto" data-ancora data-parte="ctn">
+      <span class="seta-link__bola"><span class="seta" aria-hidden="true"><svg viewBox="0 0 14 14"><use href="#seta"/></svg><svg viewBox="0 0 14 14"><use href="#seta"/></svg></span></span>
+      <span>Conheça o estúdio</span>
+    </a>
+  </div>
+</section>

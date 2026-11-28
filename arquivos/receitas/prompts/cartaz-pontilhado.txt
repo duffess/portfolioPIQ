@@ -1,0 +1,38 @@
+Generate one image with your image generation tool.
+
+If a reference image is attached, use it as the main style reference (its style only, never its subject).
+
+Create a 16:9 minimal surreal editorial illustration (landscape, for example 1672x941 pixels): one elegant stylized hand doing one simple gesture with one object, on a flat vivid background.
+
+SUBJECT: [THE GESTURE AND THE OBJECT, in one or two sentences. Say which side the hand comes from and where the object sits.]
+
+Style:
+- flat, even, vivid [BACKGROUND COLOR] background, the same color from edge to edge
+- hand and object in [MAIN OBJECT COLOR, a near-white tint of the background color]
+- shading in [SHADING COLOR, a pale tint of the background color]
+- no other colors
+- soft powdery grain, airbrushed / stippled texture, translucent shading
+- dreamy but clean editorial feel
+
+COMPOSITION: [WHERE THE SUBJECT SITS AND WHICH PART OF THE IMAGE STAYS EMPTY FLAT COLOR.]
+
+Avoid: text, letters, logos, realistic product details, clutter, glossy plastic look, hard black outlines.
+
+---
+
+The three posters of the demo used this recipe with:
+
+1) "Clico" (the featured one; it must keep the upper 50% empty, because the project name is written there and the image is anchored to the bottom of the screen)
+SUBJECT: one elegant stylized hand pressing a large Enter key. The hand comes from the left side and presses the key in the lower-right or lower-center area. The Enter key is large, clean and clearly visible, a single isolated key sitting on a minimal keyboard base, with a subtle glow.
+Colors: electric cobalt blue background (around #0065FE); icy frosted white hand, key and base; pale mist-blue shading.
+COMPOSITION: keep the upper 50% of the image completely empty flat blue; the whole subject stays in the lower half, with breathing room around the hand and the key.
+
+2) "Agulha"
+SUBJECT: one elegant stylized hand coming from the right side, delicately lowering the tonearm and needle of a turntable onto a large vinyl record. The record is big, seen in three-quarter view from above, sitting on a minimal round platter; the grooves are only suggested by soft stippled rings; a plain round center label with nothing on it.
+Colors: sunflower yellow background (around #FFC400); warm cream white hand, record, tonearm and platter; pale golden yellow and soft ochre shading.
+COMPOSITION: the record and the hand fill the lower two thirds, the record slightly left of center and partly cropped by the bottom edge; the upper third stays empty flat yellow.
+
+3) "Bruma"
+SUBJECT: one elegant stylized hand coming from the left side, holding a simple faceted perfume bottle with a round cap and pressing the atomizer with the index finger; a soft cloud of fine mist sprays toward the right, drawn as scattered stippled dots that thin out and fade.
+Colors: lilac-violet background (around #8A5CF6); pale pearly white hand, bottle and mist; soft lavender shading.
+COMPOSITION: the hand and the bottle sit in the lower-left and center, the mist drifts toward the upper right; the upper-left third stays empty flat violet.

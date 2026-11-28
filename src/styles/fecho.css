@@ -1,0 +1,197 @@
+/* Fecho: a folha de papel sobe por cima da noite com o topo em arco. O título repete o desenho do hero em escala de
+   site (as duas janelas de vídeo dentro da frase). O rodapé leva o nome gigante de borda a borda. */
+
+.fecho {
+  position: relative;
+  background: var(--noite); /* o que sobra nos cantos, acima do arco */
+  /* a última tela da página (fecho.js, só no computador): --aperto (0 a 1) encolhe os vãos de baixo para o título
+     caber inteiro; quando não cabe nem assim, --respiro abre o vão do título e ele sai inteiro pela borda de cima */
+  --aperto: 0;
+  --respiro: 0px;
+}
+.fecho__folha {
+  --arco: min(17vw, 250px); /* a altura do arco do topo */
+  position: relative;
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: 50% 50% 0 0 / var(--arco) var(--arco) 0 0;
+  overflow: clip;
+}
+.fecho__cont {
+  max-width: calc(1200px + 2 * var(--ms));
+  margin-inline: auto;
+  padding: calc(var(--arco) * 0.62 + 96 * var(--su)) var(--ms) calc((110 - 54 * var(--aperto)) * var(--su));
+}
+.fecho__titulo {
+  --corpo: calc(80 * var(--su));
+  --caixa: calc(var(--serifa-caixa) * var(--corpo)); /* a altura das maiúsculas: as janelas têm essa altura */
+  font-size: var(--corpo);
+  line-height: 1;
+  font-weight: 400;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--tinta);
+}
+.ft { display: flex; align-items: baseline; gap: calc(18 * var(--su)); }
+.ft--2 { margin-top: calc(-2 * var(--su)); padding-left: 0.62em; }
+.ft__t.sans { font-weight: 800; letter-spacing: -0.05em; }
+.fecho .janela--faixa { border-radius: calc(9 * var(--su)); }
+
+/* embaixo do título: o texto à esquerda, o e-mail no meio, o botão à direita */
+.fecho__lado {
+  display: grid;
+  grid-template-columns: minmax(0, calc(410 * var(--su))) auto auto;
+  align-items: end;
+  justify-content: space-between;
+  gap: calc(40 * var(--su));
+  margin-top: calc(56 * var(--su) + var(--respiro));
+}
+.fecho__email {
+  position: relative;
+  display: inline-block;
+  font-family: var(--serifa);
+  font-size: calc(34 * var(--su));
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+  padding-bottom: 6px;
+}
+.fecho__email-fio {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform-origin: right center;
+  transition: transform var(--dur-m) var(--io);
+}
+/* o fio some para a direita e volta desenhado da esquerda */
+:where(html:not(.is-scrolling):not(.toque)) .fecho__email:hover .fecho__email-fio,
+.fecho__email:focus-visible .fecho__email-fio,
+.fecho__email.is-tocado .fecho__email-fio { animation: fio-volta var(--dur-l) var(--io); }
+@keyframes fio-volta {
+  0% { transform: scaleX(1); transform-origin: right center; }
+  45% { transform: scaleX(0); transform-origin: right center; }
+  46% { transform: scaleX(0); transform-origin: left center; }
+  100% { transform: scaleX(1); transform-origin: left center; }
+}
+.fecho__email:active { opacity: 0.6; }
+.fecho__cta { height: 50px; padding: 0 18px 0 26px; font-size: 14px; --fg: var(--tinta); }
+.fecho__cta.pilula--cheia .pilula__fundo { background: var(--tinta); }
+:where(html:not(.is-scrolling):not(.toque)) .fecho__cta.pilula--cheia:hover,
+.fecho__cta.pilula--cheia:focus-visible,
+.fecho__cta.pilula--cheia.is-tocado { color: var(--papel); border-color: var(--tinta); }
+
+/* ---------- rodapé ---------- */
+.rodape { position: relative; padding: 0 var(--ms) calc(22 * var(--su)); color: var(--tinta); }
+.rodape__linhas {
+  max-width: 1200px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(24 * var(--su));
+  padding-top: calc(28 * var(--su));
+  border-top: 1px solid rgb(var(--tinta-rgb) / 0.2);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 450;
+  text-transform: uppercase;
+}
+.rodape__col { display: grid; gap: 6px; align-content: start; justify-items: start; }
+.rodape__nota { color: rgb(var(--tinta-rgb) / 0.62); }
+.rodape__fim { justify-items: end; text-align: right; color: rgb(var(--tinta-rgb) / 0.62); }
+.rodape__fim .rola { color: var(--tinta); }
+
+.rodape__nome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.07em;
+  margin-top: calc((56 - 24 * var(--aperto)) * var(--su));
+  font-family: var(--sans);
+  font-size: 24vw;
+  line-height: 1;
+  margin-bottom: -0.1em; /* a base corta as pernas do p e do q (a folha tem overflow: clip) */
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  color: var(--tinta);
+  user-select: none;
+}
+.rodape__astro { font-size: 0.73em; margin-top: 0.1em; rotate: var(--giro, 0deg); }
+.rodape__letras { display: block; }
+/* geada: a camada nítida some para baixo e a fosca aparece por baixo dela */
+.rodape__palavra { position: relative; display: block; }
+.rodape__palavra > .rodape__letras:first-child {
+  -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent 88%);
+  mask-image: linear-gradient(to bottom, #000 38%, transparent 88%);
+}
+.rodape__fosco {
+  position: absolute;
+  inset: 0;
+  filter: blur(0.035em);
+  opacity: 0.78;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 82%);
+  mask-image: linear-gradient(to bottom, transparent 30%, #000 82%);
+}
+/* a entrada: desfocado e transparente até chegar à tela (fecho.js liga .is-nitido) */
+.js .rodape__palavra { opacity: 0; filter: blur(0.06em); translate: 0 0.06em; }
+.js .rodape__palavra.is-nitido {
+  opacity: 1;
+  filter: blur(0);
+  translate: 0 0;
+  transition: opacity var(--dur-s) var(--ease), filter var(--dur-l) var(--out), translate var(--dur-l) var(--out);
+}
+.sem-entrada .rodape__palavra { opacity: 1 !important; filter: none !important; translate: none !important; }
+/* o Pingo virou o ponto: o ponto de verdade some e ele fica rodando no lugar */
+.rodape__ponto { transition: opacity var(--dur-s) var(--ease); }
+.rodape__nome.no-ponto .rodape__ponto { opacity: 0; }
+/* o Pingo inteiro e o Pingo só bola, um em cima do outro: no ponto, braços e pernas somem */
+.rodape__mascote { display: block; }
+.rodape__pingo { display: block; width: 100%; height: auto; max-width: none; transition: opacity var(--dur-s) var(--ease); }
+.rodape__pingo--bola { position: absolute; inset: 0; opacity: 0; }
+.rodape__nome.no-ponto .rodape__pingo { opacity: 0; }
+.rodape__nome.no-ponto .rodape__pingo--bola { opacity: 1; }
+@keyframes roda-pingo { to { rotate: 360deg; } }
+.rodape__nome.no-ponto .rodape__mascote { animation: roda-pingo 2.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .rodape__nome.no-ponto .rodape__mascote { animation: none; } }
+.rodape__mascote {
+  position: absolute;
+  left: 0;
+  top: calc(0.012em);
+  width: 0.29em;
+  height: auto;
+  max-width: none;
+  /* fecho.js escreve a posição, o tamanho e o giro (propriedades separadas: a animação do giro usa só rotate) */
+  translate: var(--x, 0px) var(--y, 0px);
+  scale: var(--sx, 1) var(--sy, 1);
+  rotate: var(--ginga, 0deg);
+  transform-origin: 50% 42.55%; /* o centro do corpo (a bola) */
+  z-index: 2;
+}
+
+@media (max-width: 899px) {
+  .fecho__folha { --arco: 22vw; }
+  .fecho__cont { padding: calc(var(--arco) * 0.6 + 60px) 20px 72px; }
+  .fecho__lado { grid-template-columns: 1fr; gap: 22px; margin-top: 30px; justify-items: start; }
+  /* no celular o arco vira uma janela maior, em cima do título; a faixa continua dentro da frase */
+  .fecho__titulo { --corpo: calc(39 * var(--su)); }
+  .ft { gap: calc(10 * var(--su)); }
+  .ft--1 { flex-direction: column-reverse; align-items: flex-start; gap: 22px; }
+  .ft--1 .janela--arco { width: calc(4.1 * var(--caixa)); height: calc(2.95 * var(--caixa)); }
+  .ft--2 { padding-left: 0; margin-top: 4px; }
+  .fecho__email { font-size: 28px; }
+  .fecho__cta { width: 100%; justify-content: space-between; }
+  .rodape { padding: 0 20px 18px; }
+  .rodape__linhas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; font-size: 12px; }
+  .rodape__fim { justify-items: start; text-align: left; }
+  /* alvo de toque de 44 px nos links do rodapé e no e-mail, sem mudar o desenho */
+  .rodape__col { gap: 0; }
+  .rodape .rola { padding: 13px 0; margin: -4px 0; }
+  .fecho__email { padding-top: 6px; }
+  .rodape__nome { margin-top: 64px; }
+}

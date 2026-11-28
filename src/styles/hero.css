@@ -1,0 +1,231 @@
+/* Hero: o título em quatro linhas (serifa, serifa, sans, serifa) é o desenho da primeira tela. Duas janelas com
+   vídeo em loop (o arco na linha 1, a faixa na linha 3) e o mascote num disco, pisando na linha de cima. Logo
+   abaixo, a um vão fixo, a apresentação. O conjunto cabe inteiro na primeira tela e fica centrado na altura dela.
+   O título vai em --u (escala de cena): acompanha a largura e a altura da tela. */
+
+.hero {
+  position: relative;
+  background: var(--papel);
+  color: var(--tinta);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 76px var(--ms) calc(40 * var(--su));
+}
+/* em tela baixa o título encolhe mais um pouco, para a apresentação continuar inteira na primeira tela */
+@media (min-width: 900px) {
+  .hero { --u: min(calc(100vw / 1440), calc(100svh / 810), calc((100svh - 280px) / 516), 2px); }
+}
+
+.hero__cena { display: grid; place-items: center; }
+
+.hero__titulo {
+  /* os corpos saem da altura das maiúsculas (--caixa): as duas famílias ficam com a mesma presença. As métricas de
+     cada fonte (--serifa-caixa, --serifa-base, --sans-caixa, --sans-base) estão em tokens.css. */
+  --caixa: calc(96 * var(--u));
+  --fs: calc(var(--caixa) / var(--serifa-caixa)); /* corpo da serifa */
+  --fa: calc(var(--caixa) * 1.03 / var(--sans-caixa)); /* corpo da sans, um fio mais alta */
+  --vao: calc(22 * var(--u)); /* do pé de uma linha ao topo das letras da seguinte */
+  --vao-acento: calc(44 * var(--u)); /* idem, quando a linha de baixo tem acento (ESTÚDIO) */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: var(--fs);
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+.hl {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  transform: translate3d(var(--dx, 0px), 0, 0);
+}
+/* a máscara de cada linha: na abertura o texto sobe de dentro dela (hero.js). A folga em cima e embaixo guarda os
+   acentos e as cedilhas, e a dos lados a letra que engorda no hover; as margens negativas devolvem tudo ao lugar */
+.hl__m {
+  --mt: 0.27em;
+  --mb: 0.32em; /* caixa baixa: as pernas do p, do q e do g */
+  --ml: 0.07em;
+  display: block;
+  overflow: clip;
+  padding: var(--mt) var(--ml) var(--mb);
+  margin: calc(-1 * var(--mt)) calc(-1 * var(--ml)) calc(-1 * var(--mb));
+}
+.hl__t {
+  display: block;
+  font-family: var(--serifa);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.hl__t--sans {
+  font-family: var(--sans);
+  font-size: var(--fa);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+/* o passo entre as linhas: do pé de uma (a linha de base) ao topo das maiúsculas da seguinte fica exatamente --vao,
+   descontando o que cada fonte deixa de sobra embaixo da linha de base e em cima das maiúsculas */
+.hero__titulo {
+  --sobra-s: calc((1 - var(--serifa-base)) * var(--fs)); /* embaixo da linha de base, na serifa */
+  --topo-s: calc((var(--serifa-base) - var(--serifa-caixa)) * var(--fs)); /* em cima das maiúsculas, na serifa */
+  --sobra-a: calc((1 - var(--sans-base)) * var(--fa));
+  --topo-a: calc((var(--sans-base) - var(--sans-caixa)) * var(--fa));
+}
+.hl--1 { --dx: calc(8 * var(--u)); gap: calc(30 * var(--u)); }
+.hl--2 { --dx: calc(-16 * var(--u)); margin-top: calc(var(--vao-acento) - var(--sobra-s) - var(--topo-s)); }
+.hl--3 { --dx: calc(-22 * var(--u)); margin-top: calc(var(--vao) - var(--sobra-s) - var(--topo-a)); gap: calc(32 * var(--u)); }
+.hl--4 { --dx: calc(42 * var(--u)); margin-top: calc(var(--vao) - var(--sobra-a) - var(--topo-s)); }
+
+/* ---------- janelas (vídeo em loop) ----------
+   --abre (0 a 1) é a largura da janela: na abertura do hero ela vai de fechada a aberta e empurra as palavras da
+   linha para o lugar (hero.js). Fechada, a janela devolve também o vão que a separa do texto (--folga). */
+.janela {
+  --folga: 0px;
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: clip;
+  background: var(--selo);
+  transform: translateZ(0);
+}
+.janela--arco {
+  width: calc(var(--abre, 1) * 1.46 * var(--caixa));
+  height: calc(1.05 * var(--caixa));
+  border-radius: 999px 999px 0 0;
+}
+.janela--faixa {
+  width: calc(var(--abre, 1) * 2.06 * var(--caixa));
+  height: calc(1.03 * var(--caixa));
+  border-radius: calc(15 * var(--u));
+}
+.hl--1 .janela { --folga: calc(30 * var(--u)); margin-left: calc((var(--abre, 1) - 1) * var(--folga)); }
+.hl--3 .janela { --folga: calc(32 * var(--u)); margin-right: calc((var(--abre, 1) - 1) * var(--folga)); }
+/* sem a abertura (página pronta, movimento reduzido), tudo já nasce aberto */
+.sem-entrada :is(.janela, .hero__legenda, .selo-vaga) { --abre: 1 !important; }
+/* o vídeo sobra em cima e embaixo: com a rolagem ele anda dentro da janela (hero.js) */
+.janela__video {
+  position: absolute;
+  left: 0;
+  top: -9%;
+  width: 100%;
+  height: 118%;
+  object-fit: cover;
+  scale: var(--zoom, 1); /* a abertura do hero aproxima e solta (hero.js) */
+  transition: transform var(--dur-l) var(--out);
+}
+:where(html:not(.is-scrolling):not(.toque)) .janela:hover .janela__video { transform: scale(1.08); }
+
+/* ---------- legenda e mascote ---------- */
+/* a legenda e a vaga do selo também se abrem na abertura (--abre, e a largura da legenda pelo hero.js): a última
+   linha do título começa só com a palavra e abre espaço para as duas */
+.hero__legenda {
+  display: block;
+  overflow: clip;
+  white-space: nowrap;
+  /* a última linha da legenda assenta na linha de base do título */
+  align-self: flex-end;
+  margin-bottom: calc(var(--sobra-s) - 0.225em);
+  margin-left: calc(var(--abre, 1) * 18 * var(--u));
+  font-size: max(12px, calc(13 * var(--u)));
+  line-height: 1.12;
+  text-align: left;
+  letter-spacing: -0.005em;
+}
+/* a vaga ocupa a largura do selo na linha, sem altura: o selo sobe por cima das letras da linha 3 */
+.selo-vaga {
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(var(--abre, 1) * 172 * var(--u));
+  height: 0;
+  margin-left: calc(var(--abre, 1) * 6 * var(--u));
+  z-index: 2;
+}
+.selo {
+  position: absolute;
+  left: 0;
+  bottom: calc(-30 * var(--u));
+  display: block;
+  width: calc(172 * var(--u));
+  height: calc(172 * var(--u));
+  border-radius: 50%;
+  rotate: var(--giro, 0deg); /* o motion gira o selo com a rolagem (hero.js) */
+}
+.selo__disco {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--selo);
+  transform: scale(1, 0.965) rotate(-28deg);
+  transition: transform var(--dur-m) var(--out);
+}
+.selo__mascote {
+  position: absolute;
+  left: 12%;
+  top: 13%;
+  width: 76%;
+  height: auto;
+  transition: transform var(--dur-m) var(--out);
+}
+:where(html:not(.is-scrolling):not(.toque)) .selo:hover .selo__disco, .selo:focus-visible .selo__disco, .selo.is-tocado .selo__disco { transform: scale(1.07, 1.035) rotate(-28deg); }
+:where(html:not(.is-scrolling):not(.toque)) .selo:hover .selo__mascote, .selo:focus-visible .selo__mascote, .selo.is-tocado .selo__mascote { transform: rotate(-9deg) scale(1.05); }
+.selo:active .selo__disco { transform: scale(0.94) rotate(-28deg); }
+.selo:focus-visible { outline: 1.5px solid var(--tinta); outline-offset: 5px; }
+
+/* ---------- apresentação: uma faixa da largura do título, a um vão fixo abaixo dele ---------- */
+.hero__intro {
+  position: relative;
+  /* a largura do título (1020 na escala de cena), entre 1020 e 1180 px de site: em tela baixa o título encolhe e
+     a faixa não, para o parágrafo continuar em três linhas */
+  width: min(100%, max(calc(1020 * var(--su)), min(calc(1020 * var(--u)), calc(1180 * var(--su)))));
+  margin-top: calc(40 * var(--su));
+  display: grid;
+  grid-template-columns: minmax(0, calc(780 * var(--su))) auto;
+  justify-content: space-between;
+  align-items: end;
+  gap: calc(40 * var(--su));
+}
+/* o asterisco gira dentro do recuo da primeira linha */
+.hero__astro { position: absolute; left: 0; top: 3px; font-size: 22px; color: var(--tinta); }
+.hero__lede { color: var(--tinta); }
+/* o recuo da primeira linha é um flutuante de 1 px de altura: text-indent seria herdado por cada linha partida */
+.hero__lede::before { content: ''; float: left; width: 6.6em; height: 1px; }
+
+@media (max-width: 899px) {
+  /* no celular a página corre: o título em cima e a apresentação embaixo, em coluna */
+  .hero { display: block; min-height: 0; padding: 0; }
+  .hero__cena { padding: 112px 0 0; }
+  /* no celular o título vira cinco fileiras: UM + arco / ESTÚDIO / DE DESIGN / AUTORAL / faixa + legenda + mascote */
+  .hero__titulo {
+    --caixa: calc(46 * var(--u));
+    --vao: calc(12 * var(--u));
+    --vao-acento: calc(23 * var(--u));
+    display: grid;
+    grid-template-columns: auto auto auto;
+    grid-template-areas: 'l1 l1 l1' 'l2 l2 l2' 'l3 l3 l3' 'l4 l4 l4' 'fx lg se';
+    justify-content: center;
+    justify-items: center;
+    align-items: baseline;
+  }
+  .hl { transform: none; }
+  .hl--1 { grid-area: l1; gap: calc(14 * var(--u)); }
+  .hl--1 .janela { --folga: calc(14 * var(--u)); }
+  .hl--2 { grid-area: l2; }
+  .hl--3, .hl--4 { display: contents; }
+  .hl--3 .hl__m { grid-area: l3; margin-top: calc(var(--vao) - var(--sobra-s) - var(--topo-a) - var(--mt)); }
+  .hl--4 .hl__m { grid-area: l4; margin-top: calc(var(--vao) - var(--sobra-a) - var(--topo-s) - var(--mt)); }
+  .hl--3 .janela { --folga: 0px; }
+  .janela--faixa { grid-area: fx; align-self: start; margin-top: calc(18 * var(--u)); border-radius: calc(9 * var(--u)); width: calc(var(--abre, 1) * 2.2 * var(--caixa)); height: calc(1.16 * var(--caixa)); }
+  .hero__legenda { grid-area: lg; align-self: start; margin-top: calc(22 * var(--u)); margin-bottom: 0; margin-left: calc(var(--abre, 1) * 14 * var(--u)); }
+  .selo-vaga { grid-area: se; align-self: start; width: calc(var(--abre, 1) * 104 * var(--u)); margin-left: calc(var(--abre, 1) * 8 * var(--u)); }
+  .selo { width: calc(104 * var(--u)); height: calc(104 * var(--u)); bottom: auto; top: calc(4 * var(--u)); } /* abaixo do ponto de "pique." */
+  .hero__intro { width: auto; margin-top: 0; grid-template-columns: 1fr; justify-content: stretch; align-items: start; gap: 26px; padding: 36px 20px 88px; }
+  .hero__astro { left: 20px; top: 38px; font-size: 20px; }
+  .hero__lede::before { width: 2.6em; }
+  .hero__intro .seta-link { margin-top: 6px; justify-self: start; }
+  .seta-link__bola { width: 56px; height: 56px; }
+}

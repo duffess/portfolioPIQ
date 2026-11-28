@@ -1,0 +1,199 @@
+/* Base: reset, tipografia e as peças comuns (itens de menu, pílula, link com seta). */
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+img, video, svg { display: block; max-width: 100%; }
+img { height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, figure, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 1.5px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+::selection { background: var(--acento); color: var(--sobre-acento); }
+
+html.travado, html.travado body { overflow: hidden; }
+.so-cel { display: none; }
+@media (max-width: 899px) { .so-cel { display: revert; } .so-desk { display: none !important; } }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* ---------- tipografia ---------- */
+.serifa { font-family: var(--serifa); font-weight: 400; font-optical-sizing: auto; }
+.sans { font-family: var(--sans); }
+/* rótulo pequeno em caixa alta (menu, legendas, parênteses) */
+.rotulo {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 450;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--fg, var(--tinta));
+}
+.corpo {
+  font-family: var(--sans);
+  font-size: calc(18 * var(--su));
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--fg, var(--tinta));
+}
+@media (max-width: 899px) { .corpo { font-size: 16px; line-height: 1.55; } .rotulo { font-size: 12px; } }
+
+/* texto partido pelo SplitText */
+.sp-palavra, .sp-letra { display: inline-block; }
+.sp-linha, .sp-linha-mask { display: block; }
+.sem-entrada.js [data-parte] { visibility: visible; }
+
+/* a marca (o asterisco) */
+.marca { display: block; width: 1em; height: 1em; fill: currentColor; flex: none; }
+
+/* ---------- item de menu: o texto rola para cima e a cópia sobe por baixo ---------- */
+.rola { display: inline-flex; position: relative; vertical-align: top; cursor: pointer; }
+.rola__janela { position: relative; display: block; overflow: clip; overflow-clip-margin: 0.1em; }
+.rola__txt { display: block; white-space: nowrap; transition: transform var(--dur-m) var(--io); }
+.rola__txt--2 { position: absolute; inset: 0 auto auto 0; transform: translateY(110%); }
+:where(html:not(.is-scrolling):not(.toque)) .rola:hover .rola__txt--1,
+.rola:focus-visible .rola__txt--1,
+.rola.is-tocado .rola__txt--1 { transform: translateY(-110%); }
+:where(html:not(.is-scrolling):not(.toque)) .rola:hover .rola__txt--2,
+.rola:focus-visible .rola__txt--2,
+.rola.is-tocado .rola__txt--2 { transform: translateY(0); }
+.rola:active .rola__janela { transform: scale(0.96); }
+.rola__janela { transition: transform var(--dur-s) var(--out); }
+
+/* ---------- pílula: borda fina, o fundo sobe de baixo, a seta sai pela diagonal e volta ---------- */
+.pilula {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  height: 44px;
+  padding: 0 16px 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--fg, var(--tinta));
+  color: var(--fg, var(--tinta));
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: clip;
+  isolation: isolate;
+  transition: color var(--dur-m) var(--io), border-color var(--dur-m) var(--io), transform var(--dur-s) var(--out);
+}
+.pilula__fundo {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--fg, var(--tinta));
+  border-radius: inherit;
+  transform: translateY(102%);
+  transition: transform var(--dur-m) var(--io);
+}
+.pilula--cheia { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.pilula--cheia .pilula__fundo { background: var(--claro); }
+.seta { position: relative; display: block; width: 14px; height: 14px; overflow: clip; flex: none; }
+.seta svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform var(--dur-m) var(--io); }
+.seta svg:nth-child(2) { transform: translate(-110%, 110%); }
+:where(html:not(.is-scrolling):not(.toque)) .pilula:hover .pilula__fundo,
+.pilula:focus-visible .pilula__fundo,
+.pilula.is-tocado .pilula__fundo { transform: translateY(0); }
+:where(html:not(.is-scrolling):not(.toque)) .pilula:hover,
+.pilula:focus-visible,
+.pilula.is-tocado { color: var(--bg, var(--papel)); }
+:where(html:not(.is-scrolling):not(.toque)) .pilula--cheia:hover,
+.pilula--cheia:focus-visible,
+.pilula--cheia.is-tocado { color: var(--noite); border-color: var(--claro); }
+:where(html:not(.is-scrolling):not(.toque)) :is(.pilula, .seta-link):hover .seta svg:nth-child(1),
+:is(.pilula, .seta-link):focus-visible .seta svg:nth-child(1),
+:is(.pilula, .seta-link).is-tocado .seta svg:nth-child(1) { transform: translate(110%, -110%); }
+:where(html:not(.is-scrolling):not(.toque)) :is(.pilula, .seta-link):hover .seta svg:nth-child(2),
+:is(.pilula, .seta-link):focus-visible .seta svg:nth-child(2),
+:is(.pilula, .seta-link).is-tocado .seta svg:nth-child(2) { transform: translate(0, 0); }
+.pilula:active { transform: scale(0.96); }
+
+/* ---------- link com seta num círculo: o círculo enche, a seta troca ---------- */
+.seta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--fg, var(--tinta));
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.seta-link__bola {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--fg, var(--tinta));
+  overflow: clip;
+  isolation: isolate;
+  flex: none;
+  transition: color var(--dur-m) var(--io), transform var(--dur-s) var(--out);
+}
+.seta-link__bola::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--fg, var(--tinta));
+  transform: scale(0);
+  transition: transform var(--dur-m) var(--io);
+}
+:where(html:not(.is-scrolling):not(.toque)) .seta-link:hover .seta-link__bola::before,
+.seta-link:focus-visible .seta-link__bola::before,
+.seta-link.is-tocado .seta-link__bola::before { transform: scale(1.02); }
+:where(html:not(.is-scrolling):not(.toque)) .seta-link:hover .seta-link__bola,
+.seta-link:focus-visible .seta-link__bola,
+.seta-link.is-tocado .seta-link__bola { color: var(--bg, var(--papel)); }
+.seta-link:active .seta-link__bola { transform: scale(0.92); }
+.seta-link:focus-visible { outline: none; }
+.seta-link:focus-visible .seta-link__bola { outline: 1.5px solid currentColor; outline-offset: 4px; }
+
+/* ---------- título de seção em duas vozes: a primeira linha em serifa, a segunda em sans, recuada ---------- */
+.duas {
+  font-size: calc(64 * var(--su));
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--fg, var(--tinta));
+}
+.duas__a { display: block; font-family: var(--serifa); font-weight: 400; }
+.duas__b { display: block; font-family: var(--sans); font-weight: 500; padding-left: 1.2em; letter-spacing: -0.03em; }
+@media (max-width: 899px) { .duas { font-size: 40px; } }
+
+/* o asterisco que gira devagar, por tempo, só enquanto está na tela (hero.js liga .is-vivo) */
+@keyframes gira { to { rotate: 360deg; } }
+[data-gira] { animation: gira 24s linear infinite; animation-play-state: paused; }
+[data-gira].is-vivo { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { [data-gira] { animation: none; } }

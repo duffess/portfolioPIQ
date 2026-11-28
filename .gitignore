@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.claude/
+# Astralys: fonte paga (Antonio Cerri). Fica fora do repositório público até a licença ser confirmada
+marca/fontes/Astralys-Regular.ttf
+public/fonts/Astralys.woff2

@@ -1,0 +1,5 @@
+Aqui entram os PNG de origem, com estes nomes:
+  clico.png garoa.png galope.png nado.png agulha.png bruma.png   os seis cartazes (16:9)
+  doodle.png                                                      o mascote (fundo transparente)
+  ceu.png mar.png                                                 as duas fotos do hero (só se for refazer os vídeos)
+Depois, da raiz do projeto: node arquivos/fonte/imagens.mjs   (ver arquivos/receitas/LEIA.md)

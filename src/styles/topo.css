@@ -1,0 +1,128 @@
+/* Topo fixo e transparente: marca à esquerda, menu no meio (com o ponto embaixo da seção atual), pílula à direita.
+   Ele sai da frente quando a página desce (.is-fora) e, quando ela sobe, volta só o menu com fundo cheio
+   (.is-flutua); cada peça troca de cor sozinha, tinta no papel e clara sobre a imagem e as seções escuras (.is-claro).
+   Quem liga as três classes é o topo.js. */
+
+.topo {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 96px;
+  padding: 0 44px;
+  pointer-events: none;
+  transition: translate var(--dur-m) var(--out), opacity var(--dur-s) var(--ease);
+}
+.topo > * { pointer-events: auto; }
+/* o topo sai da frente: sempre que a página desce e, no fecho, enquanto o título está na altura dele */
+.topo.is-fora { translate: 0 -100%; opacity: 0; transition: translate var(--dur-s) var(--in), opacity var(--dur-s) var(--ease); }
+.topo.is-fora > * { pointer-events: none; }
+/* a troca para o menu com fundo acontece com o topo fora da tela, sem transição */
+.topo.is-fora :is(.topo__marca, .topo__cta, .topo__nav, .topo__link, .topo__ponto, .topo__menu) { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .topo, .topo.is-fora { translate: none; transition: opacity var(--dur-s) var(--ease); }
+}
+[data-topo-item] { --fg: var(--tinta); --bg: var(--papel); color: var(--fg); transition: color var(--dur-s) var(--ease); }
+[data-topo-item].is-claro { --fg: var(--claro); --bg: var(--noite); }
+
+.topo__marca { display: inline-flex; align-items: center; gap: 9px; height: 44px; transition: color var(--dur-s) var(--ease), opacity var(--dur-s) var(--ease); }
+/* no meio da página a marca e a pílula de contato não voltam: só o menu. A pílula some por filter, não por opacity:
+   a opacidade dela é do motion da entrada, e uma transição do CSS em cima brigaria com ele */
+.topo.is-flutua .topo__marca { opacity: 0; pointer-events: none; }
+.topo.is-flutua .topo__cta { filter: opacity(0); pointer-events: none; }
+.topo__astro { font-size: 25px; transition: transform var(--dur-l) var(--out); }
+.topo__nome {
+  font-family: var(--sans);
+  font-size: 27px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  padding-bottom: 0.1em;
+}
+:where(html:not(.is-scrolling):not(.toque)) .topo__marca:hover .topo__astro,
+.topo__marca:focus-visible .topo__astro,
+.topo__marca.is-tocado .topo__astro { transform: rotate(120deg); }
+.topo__marca:active .topo__astro { transform: rotate(120deg) scale(0.86); }
+
+.topo__nav {
+  position: absolute;
+  left: 50%;
+  top: 25px; /* a caixa da cápsula, centrada na altura da barra */
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 999px;
+  translate: -50% 0; /* não é transform: o motion da entrada usa o transform */
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--dur-s) var(--ease), background-color var(--dur-s) var(--ease);
+}
+/* a cápsula: o menu que volta no meio da página, com fundo cheio (escuro sobre o claro, claro sobre o escuro) */
+.topo.is-flutua .topo__nav { background: var(--fg); }
+.topo.is-flutua .topo__link { --fg: inherit; --bg: inherit; color: var(--bg); }
+.topo.is-flutua .topo__link:focus-visible { outline-offset: -3px; border-radius: 999px; }
+.topo.is-flutua .topo__ponto { background: var(--bg); transform: translateX(var(--px, 0px)) translateY(-3px); }
+.topo__link {
+  padding: 12px 9px;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 450;
+  text-transform: uppercase;
+}
+/* o ponto anda até embaixo do item da seção em que a página está (topo.js põe --px) */
+.topo__ponto {
+  position: absolute;
+  left: 0;
+  top: calc(50% + 17px);
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--ponto, var(--tinta));
+  transform: translateX(var(--px, 0px));
+  transition: transform var(--dur-m) var(--io), background-color var(--dur-s) var(--ease);
+}
+
+.topo__cta {
+  height: 34px;
+  padding: 0 12px 0 18px;
+  font-size: 12px;
+  gap: 22px;
+  transition: color var(--dur-m) var(--io), border-color var(--dur-m) var(--io), transform var(--dur-s) var(--out), filter var(--dur-s) var(--ease);
+}
+.topo__cta .seta { width: 11px; height: 11px; }
+
+.topo__menu {
+  display: none; /* só no celular */
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 4px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.topo__menu-icone { position: relative; width: 22px; height: 10px; display: block; }
+.topo__menu-icone i { position: absolute; left: 0; width: 100%; height: 1.5px; background: currentColor; transition: transform var(--dur-m) var(--io); }
+.topo__menu-icone i:nth-child(1) { top: 0; }
+.topo__menu-icone i:nth-child(2) { bottom: 0; }
+.topo__menu[aria-expanded='true'] .topo__menu-icone i:nth-child(1) { transform: translateY(4.25px) rotate(45deg); }
+.topo__menu[aria-expanded='true'] .topo__menu-icone i:nth-child(2) { transform: translateY(-4.25px) rotate(-45deg); }
+.topo__menu:active { transform: scale(0.94); }
+
+@media (max-width: 899px) {
+  .topo { height: 68px; padding: 0 20px; }
+  .topo__astro { font-size: 23px; }
+  .topo__nome { font-size: 25px; }
+  .topo__menu.so-cel { display: inline-flex; }
+  /* no celular o menu que volta é o botão, numa pílula cheia */
+  .topo__menu {
+    border-radius: 999px;
+    transition: color var(--dur-s) var(--ease), background-color var(--dur-s) var(--ease), padding var(--dur-s) var(--out);
+  }
+  .topo.is-flutua .topo__menu { background: var(--fg); color: var(--bg); padding: 0 14px 0 17px; }
+}

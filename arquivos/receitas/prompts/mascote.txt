@@ -1,0 +1,13 @@
+Generate one image with your image generation tool.
+
+A hand-drawn doodle mascot for a design studio, drawn fast with a thick black marker: wobbly, confident, slightly uneven black outlines, flat white fill, a few flat light-gray marker shadows, no gradients, no 3D.
+
+CHARACTER: a cheerful walking asterisk. Its body-and-head is one chunky six-armed asterisk shape (like a fat star-flower with six short rounded arms that flare slightly at the tips). On it: two small oval eyes with pupils looking to the side and a small curved smile. It has thin rubber-hose arms and legs and big simple sneakers, and it is mid-stride, walking to the right. It carries an oversized pencil over its shoulder.
+
+STYLE: a loose editorial doodle, like a sketchbook mascot or a sticker: imperfect lines, two or three little motion ticks near the feet; charming, not corporate, not vector-perfect.
+
+BACKGROUND: one perfectly flat solid saturated blue (#2F6BFF) filling the whole square image, nothing else: no circle, no shadow on the ground, no ground line, no texture.
+
+Use only black, white and light gray for the character. The character is centered, occupies about 72% of the image height and is fully inside the frame with a margin on every side.
+
+No text, no letters, no logos, no border. Square 1:1 (for example 1254x1254 pixels).

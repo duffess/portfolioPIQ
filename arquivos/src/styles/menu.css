@@ -1,0 +1,45 @@
+/* Menu do celular: folha escura de tela cheia; os itens alternam serifa e sans, como o título do hero. */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90; /* abaixo do topo (100), que continua à vista com o botão de fechar */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 104px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+  background: var(--noite);
+  color: var(--claro);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path var(--dur-m) var(--io), visibility 0s linear var(--dur-m);
+}
+.menu.is-aberto { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path var(--dur-m) var(--io), visibility 0s; }
+.menu__lista { display: grid; gap: 2px; }
+.menu__link {
+  display: block;
+  overflow: clip;
+  padding-top: 0.17em; /* folga para o acento (ESTÚDIO) dentro da máscara */
+  font-size: 56px;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--claro);
+}
+.menu__link > span { display: block; transform: translateY(110%); transition: transform var(--dur-l) var(--out), opacity var(--dur-s) var(--ease); }
+.menu__link .sans { font-weight: 500; font-size: 0.9em; letter-spacing: -0.045em; line-height: 1.18; }
+.menu.is-aberto .menu__link > span { transform: translateY(0); }
+.menu.is-aberto .menu__link:nth-child(1) > span { transition-delay: 0.16s; }
+.menu.is-aberto .menu__link:nth-child(2) > span { transition-delay: 0.22s; }
+.menu.is-aberto .menu__link:nth-child(3) > span { transition-delay: 0.28s; }
+.menu.is-aberto .menu__link:nth-child(4) > span { transition-delay: 0.34s; }
+.menu.is-aberto .menu__link:nth-child(5) > span { transition-delay: 0.4s; }
+.menu__link:active > span, .menu__link.is-tocado > span { opacity: 0.55; }
+.menu__link:focus-visible { outline: 1.5px solid var(--claro); outline-offset: 2px; }
+.menu__pe { display: flex; align-items: center; justify-content: space-between; color: var(--claro); }
+.menu__pe .rotulo { color: var(--claro); padding: 12px 0; }
+.menu__astro { font-size: 34px; color: var(--acento); }
+@media (min-width: 900px) { .menu { display: none; } }
+
+/* com o menu aberto, a marca e o botão de fechar ficam claros sobre a folha escura */
+html.menu-aberto [data-topo-item] { --fg: var(--claro); --bg: var(--noite); }

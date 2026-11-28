@@ -1,0 +1,11 @@
+Generate one image with your image generation tool.
+
+Edit the attached photo. It is a real photograph of a blue summer sky with white cumulus clouds, a very wide panorama, but it was made by joining two photos side by side: there is a hard vertical seam exactly down the middle of the image, where the big cloud on the left side of the seam is cut off by a straight vertical line.
+
+Repair only the middle of the image (about the central fifth of the width): give that big cloud a natural, rounded, puffy right edge that ends in the open blue sky and breaks into two or three soft smaller puffs, with the same sunlight, the same bright white tops, the same soft gray-blue shading underneath and the same softness as the other clouds; make the blue of the sky continue smoothly and invisibly across the middle.
+
+Keep the left third and the right third of the image exactly as they are: the same clouds in the same positions, the same colors, the same framing and the same size.
+
+Look: a real photograph, natural light, slight grain. No straight lines, no seam, no sun, no birds, no planes, no objects, no text.
+
+Very wide panorama with the same aspect ratio as the attached photo, 3:1 (for example 2172x724 pixels).
