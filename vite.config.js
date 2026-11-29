@@ -22,7 +22,14 @@ export default defineConfig({
   build: {
     target: 'es2022',
     assetsInlineLimit: 0,
-    // duas páginas: o site e o "link na bio" do Instagram
-    rollupOptions: { input: { main: resolve(import.meta.dirname, 'index.html'), links: resolve(import.meta.dirname, 'links.html') } },
+    // as páginas: o site, o "link na bio" do Instagram e o /admin (protegido pelo Cloudflare Access)
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, 'index.html'),
+        links: resolve(import.meta.dirname, 'links.html'),
+        admin: resolve(import.meta.dirname, 'admin/index.html'),
+        contrato: resolve(import.meta.dirname, 'admin/contrato.html'),
+      },
+    },
   },
 });

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Contrato · piq. admin</title>
+  <meta name="theme-color" content="#121211">
+  <link rel="icon" href="/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/admin/admin.css">
+</head>
+<body class="adm">
+  <header class="adm__topo">
+    <a class="adm__marca" href="./">piq<span>.</span> <small>admin</small></a>
+    <nav class="adm__nav"><a href="./">Hub</a><a href="./contrato.html" aria-current="page">Contrato</a></nav>
+  </header>
+
+  <main class="ct">
+    <section class="ct__form" aria-label="Dados do contrato">
+      <ol class="passos" data-passos>
+        <li><button type="button" data-ir="0"><b>1</b>Contratante</button></li>
+        <li><button type="button" data-ir="1"><b>2</b>Contratado</button></li>
+        <li><button type="button" data-ir="2"><b>3</b>Projeto</button></li>
+        <li><button type="button" data-ir="3"><b>4</b>Prazo e pagamento</button></li>
+        <li><button type="button" data-ir="4"><b>5</b>Foro, local e data</button></li>
+      </ol>
+
+      <!-- 1. contratante -->
+      <fieldset class="fase" data-fase="0">
+        <legend><span>1.</span> Contratante</legend>
+        <p class="fase__nota">Quem está contratando o site: o seu cliente.</p>
+        <div class="seg" role="radiogroup" aria-label="Tipo de contratante">
+          <label><input type="radio" name="ce.tipo" value="pf" checked><span>Pessoa física</span></label>
+          <label><input type="radio" name="ce.tipo" value="pj"><span>Empresa (CNPJ)</span></label>
+        </div>
+        <label class="campo" data-campo="ce.nome"><span data-pf="Nome completo" data-pj="Razão social">Nome completo</span><input name="ce.nome" autocomplete="off"></label>
+        <label class="campo" data-campo="ce.doc"><span data-pf="CPF" data-pj="CNPJ">CPF</span><input name="ce.doc" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"><small class="campo__erro">Número inválido.</small></label>
+        <label class="campo" data-campo="ce.end"><span data-pf="Endereço completo" data-pj="Endereço da sede">Endereço completo</span><textarea name="ce.end" rows="2"></textarea><small>Rua, número, bairro, cidade/UF e CEP.</small></label>
+        <label class="campo" data-campo="ce.rep" data-so-pj><span>Representante legal</span><input name="ce.rep" autocomplete="off"><small>Quem assina pela empresa.</small></label>
+        <div class="fase__pe"><span></span><button type="button" class="btn" data-prox>Contratado →</button></div>
+      </fieldset>
+
+      <!-- 2. contratado -->
+      <fieldset class="fase" data-fase="1" hidden>
+        <legend><span>2.</span> Contratado</legend>
+        <p class="fase__nota">Vocês, que vão fazer o site. Esses dados ficam salvos neste navegador para o próximo contrato.</p>
+        <div class="seg" role="radiogroup" aria-label="Tipo de contratado">
+          <label><input type="radio" name="co.tipo" value="pf" checked><span>Pessoa física</span></label>
+          <label><input type="radio" name="co.tipo" value="pj"><span>MEI ou empresa</span></label>
+        </div>
+        <label class="campo" data-campo="co.nome"><span data-pf="Nome completo" data-pj="Razão social">Nome completo</span><input name="co.nome" autocomplete="off"></label>
+        <label class="campo" data-campo="co.doc"><span data-pf="CPF" data-pj="CNPJ">CPF</span><input name="co.doc" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"><small class="campo__erro">Número inválido.</small></label>
+        <label class="campo" data-campo="co.end"><span data-pf="Endereço completo" data-pj="Endereço da sede">Endereço completo</span><textarea name="co.end" rows="2"></textarea></label>
+        <label class="campo" data-campo="co.email"><span>E-mail</span><input name="co.email" type="email" autocomplete="off"></label>
+        <div class="fase__pe"><button type="button" class="btn btn--fino" data-volta>Voltar</button><button type="button" class="btn" data-prox>Projeto →</button></div>
+      </fieldset>
+
+      <!-- 3. projeto -->
+      <fieldset class="fase" data-fase="2" hidden>
+        <legend><span>3.</span> Projeto</legend>
+        <div class="campo">
+          <span>Plano</span>
+          <div class="seg seg--3" role="radiogroup" aria-label="Plano">
+            <label><input type="radio" name="plano" value="essencial"><span>Essencial · R$ 997</span></label>
+            <label><input type="radio" name="plano" value="completo"><span>Completo · R$ 1.397</span></label>
+            <label><input type="radio" name="plano" value="livre"><span>Sob medida</span></label>
+          </div>
+          <small>O plano preenche o tipo, o escopo e o valor. Dá para ajustar tudo depois.</small>
+        </div>
+        <div class="campo" data-campo="proj.nome">
+          <span>Tipo de projeto</span>
+          <div class="chips" data-chips="proj.nome">
+            <button type="button">site</button><button type="button">landing page</button><button type="button">loja virtual</button><button type="button">web app</button><button type="button">site e painel administrativo</button>
+          </div>
+          <input name="proj.nome" autocomplete="off">
+          <small data-no-contrato></small>
+        </div>
+        <div class="grupo">
+          <div class="grupo__topo"><b>O projeto poderá contemplar (cláusula 1)</b><button type="button" class="link" data-todos="c1">Desmarcar todos</button></div>
+          <div class="checks" data-checks="c1"></div>
+          <div class="extra">
+            <input data-extra-txt placeholder="Ex.: Integração com WhatsApp" aria-label="Item extra do projeto">
+            <button type="button" class="btn btn--fino" data-extra-add>Adicionar</button>
+          </div>
+          <ul class="extras" data-extras></ul>
+          <small>Os itens extras entram no fim da lista da cláusula 1.</small>
+        </div>
+        <div class="grupo">
+          <div class="grupo__topo"><b>Poderão fazer parte do projeto (cláusula 2)</b><button type="button" class="link" data-todos="c2">Desmarcar todos</button></div>
+          <div class="checks" data-checks="c2"></div>
+        </div>
+        <div class="campo">
+          <span>Hospedagem</span>
+          <div class="seg" role="radiogroup" aria-label="Hospedagem">
+            <label><input type="radio" name="hosp" value="sim"><span>Incluída, sem custo</span></label>
+            <label><input type="radio" name="hosp" value="nao"><span>Por conta do cliente</span></label>
+          </div>
+          <small>O domínio é sempre do cliente, no nome dele (cláusula 10).</small>
+        </div>
+        <div class="fase__pe"><button type="button" class="btn btn--fino" data-volta>Voltar</button><button type="button" class="btn" data-prox>Prazo e pagamento →</button></div>
+      </fieldset>
+
+      <!-- 4. prazo e pagamento -->
+      <fieldset class="fase" data-fase="3" hidden>
+        <legend><span>4.</span> Prazo e pagamento</legend>
+        <div class="campo" data-campo="prazo">
+          <span>Prazo de entrega</span>
+          <div class="linha">
+            <input name="prazo.n" type="number" min="1" step="1" inputmode="numeric" class="num" aria-label="Prazo">
+            <select name="prazo.un" aria-label="Unidade do prazo"><option>dias corridos</option><option>dias úteis</option><option>semanas</option><option>meses</option></select>
+          </div>
+          <small data-diz="prazo"></small>
+        </div>
+        <label class="campo" data-campo="valor"><span>Valor total</span><span class="rs"><i>R$</i><input name="valor" inputmode="decimal" autocomplete="off" placeholder="0,00"></span><small data-diz="valor"></small></label>
+        <div class="campo" data-campo="forma">
+          <span>Forma de pagamento</span>
+          <input name="forma" autocomplete="off">
+          <div class="chips" data-chips="forma"><button type="button">Pix</button><button type="button">transferência bancária</button><button type="button">boleto bancário</button><button type="button">cartão de crédito</button></div>
+        </div>
+        <label class="campo" data-campo="parcelas" data-so-cartao hidden><span>Parcelas sem juros (até)</span><input name="parcelas" type="number" min="1" max="12" step="1" inputmode="numeric" class="num"><small>Lembrete: no "sem juros", a taxa do parcelamento sai do bolso de vocês.</small></label>
+        <div class="campo">
+          <span>Condição</span>
+          <div class="seg" role="radiogroup" aria-label="Condição de pagamento">
+            <label><input type="radio" name="cond" value="vista" checked><span>À vista</span></label>
+            <label><input type="radio" name="cond" value="entrada"><span>Entrada + saldo</span></label>
+          </div>
+        </div>
+        <div data-so-entrada hidden>
+          <div class="campo" data-campo="entrada">
+            <span>Pagamento inicial</span>
+            <div class="linha"><span class="rs rs--cresce"><i>R$</i><input name="entrada" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Pagamento inicial"></span><button type="button" class="btn btn--fino" data-metade>50%</button></div>
+            <small data-diz="entrada"></small>
+          </div>
+          <div class="campo" data-campo="saldo">
+            <span>Quando o saldo é pago</span>
+            <div class="seg seg--3" role="radiogroup" aria-label="Quando o saldo é pago">
+              <label><input type="radio" name="saldo" value="entrega" checked><span>Na entrega do projeto</span></label>
+              <label><input type="radio" name="saldo" value="publicacao"><span>Na publicação do site</span></label>
+              <label><input type="radio" name="saldo" value="30dias"><span>30 dias após a entrega</span></label>
+            </div>
+          </div>
+        </div>
+        <label class="campo" data-campo="aprova"><span>Prazo do cliente para aprovar cada etapa</span><span class="linha"><input name="aprova" type="number" min="1" step="1" inputmode="numeric" class="num"><span class="un">dias úteis</span></span><small>Sem resposta nesse prazo, a etapa conta como aprovada (cláusula 6).</small></label>
+        <div class="campo">
+          <span>Rodadas de revisão</span>
+          <div class="conta"><button type="button" data-rev="-1" aria-label="Menos uma rodada">–</button><output data-rev-n>3</output><button type="button" data-rev="1" aria-label="Mais uma rodada">+</button></div>
+          <small data-diz="rev"></small>
+        </div>
+        <div class="fase__pe"><button type="button" class="btn btn--fino" data-volta>Voltar</button><button type="button" class="btn" data-prox>Foro, local e data →</button></div>
+      </fieldset>
+
+      <!-- 5. foro, local e data -->
+      <fieldset class="fase" data-fase="4" hidden>
+        <legend><span>5.</span> Foro, local e data</legend>
+        <label class="campo" data-campo="foro"><span>Foro (cidade/UF)</span><input name="foro" autocomplete="off"><small>Onde se resolve um conflito na Justiça. Costuma ser a cidade de quem contrata.</small></label>
+        <div class="campo" data-campo="cidade">
+          <span>Cidade da assinatura</span>
+          <input name="cidade" autocomplete="off">
+          <div class="chips" data-chips="cidade"><button type="button">Rio de Janeiro</button></div>
+        </div>
+        <div class="campo" data-campo="data">
+          <span>Data</span>
+          <div class="linha"><input name="data" type="date"><button type="button" class="btn btn--fino" data-hoje>Hoje</button></div>
+          <small data-diz="data"></small>
+        </div>
+        <div class="fase__pe"><button type="button" class="btn btn--fino" data-volta>Voltar</button><span class="faltam" data-faltam></span></div>
+      </fieldset>
+
+      <div class="acoes">
+        <button type="button" class="btn btn--acido" data-pdf disabled>↓ Baixar PDF</button>
+        <span class="faltam" data-faltam></span>
+        <div class="acoes__mais">
+          <button type="button" class="link" data-copiar>Copiar texto</button>
+          <button type="button" class="link" data-zerar>Começar de novo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ct__previa" aria-label="Prévia do contrato">
+      <div class="folha"><article class="doc" data-doc></article></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/admin/contrato.js"></script>
+</body>
+</html>
