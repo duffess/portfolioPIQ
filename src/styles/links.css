@@ -1,0 +1,191 @@
+/* links.html: a página de "link na bio" do Instagram. Folha própria (não puxa o site inteiro): as mesmas fontes,
+   cores e curvas da casa. Dois modos, escuro (padrão) e claro, trocados pelo botão do topo (data-modo no <html>). */
+
+@font-face { font-family: 'Unbounded'; src: url('/fonts/Unbounded.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Astralys'; src: url('/fonts/Astralys.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+:root {
+  --papel: #f2f1ea;
+  --tinta: #121211;
+  --acento: #c8ff2e;
+  --xerox: #8a8a82;
+  --out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-s: 0.45s;
+  --dur-m: 0.85s;
+
+  /* papéis do modo escuro */
+  --fundo: var(--tinta);
+  --texto: var(--papel);
+  --apoio: rgb(242 241 234 / 0.56);
+  --fio: rgb(242 241 234 / 0.16);
+  --ponto: var(--acento);
+  --cta: var(--acento);
+  --sobre-cta: var(--tinta);
+  color-scheme: dark;
+}
+html[data-modo='claro'] {
+  --fundo: var(--papel);
+  --texto: var(--tinta);
+  --apoio: rgb(18 18 17 / 0.6);
+  --fio: rgb(18 18 17 / 0.16);
+  --ponto: var(--tinta); /* o ácido nunca vira texto sobre o papel */
+  --cta: var(--tinta);
+  --sobre-cta: var(--papel);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--fundo); transition: background-color var(--dur-s) var(--ease); }
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: 'Unbounded', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  color: var(--texto);
+  background: var(--fundo);
+  transition: background-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; border-radius: 6px; }
+html[data-modo='claro'] :focus-visible { outline-color: var(--tinta); }
+
+.lk {
+  width: min(100% - 48px, 460px);
+  margin-inline: auto;
+  padding: max(40px, env(safe-area-inset-top)) 0 max(40px, env(safe-area-inset-bottom));
+}
+
+/* topo: avatar, @ e o botão de modo */
+.lk__topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lk__perfil { display: flex; align-items: center; gap: 14px; min-height: 44px; }
+.lk__avatar {
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--tinta);
+  box-shadow: 0 0 0 2px var(--papel);
+}
+/* o Pingo-bola centrado no círculo: a bola tem 60% da largura do desenho e o centro dela fica a 42,55% da altura */
+.lk__avatar img { position: absolute; width: 117%; max-width: none; height: auto; left: -8.5%; top: -8.5%; }
+.lk__user { font-size: 14px; font-weight: 400; color: var(--apoio); transition: color var(--dur-s) var(--ease); }
+.lk__perfil:hover .lk__user { color: var(--texto); }
+
+.lk__modo {
+  flex: none;
+  width: 56px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+.lk__modo::before {
+  content: '';
+  position: absolute;
+  inset: 8px 0;
+  border-radius: 99px;
+  border: 1.5px solid var(--fio);
+  transition: border-color var(--dur-s) var(--ease);
+}
+.lk__modo:hover::before { border-color: var(--texto); }
+.lk__modo-bola {
+  position: absolute;
+  top: 13px;
+  left: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--acento);
+  transition: translate var(--dur-m) var(--out), background-color var(--dur-s) var(--ease);
+}
+html[data-modo='claro'] .lk__modo-bola { translate: 28px 0; background: var(--tinta); }
+
+/* título e texto */
+.lk__titulo {
+  margin: 48px 0 0;
+  font-size: clamp(38px, 11vw, 52px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.lk__ponto { color: var(--ponto); transition: color var(--dur-s) var(--ease); }
+.lk__texto { margin: 20px 0 0; max-width: 34ch; font-size: 15px; line-height: 1.6; color: var(--apoio); }
+
+/* o botão principal */
+.lk__cta {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  margin-top: 32px;
+  padding: 24px 64px 24px 24px;
+  border-radius: 16px;
+  background: var(--cta);
+  color: var(--sobre-cta);
+  transition: background-color var(--dur-s) var(--ease), color var(--dur-s) var(--ease), scale var(--dur-s) var(--out);
+}
+.lk__cta-txt { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.lk__cta-num { font-size: 13px; font-weight: 400; opacity: 0.7; }
+.lk__cta-seta {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  translate: 0 -50%;
+  transition: rotate var(--dur-m) var(--out);
+}
+.lk__cta:hover .lk__cta-seta { rotate: 45deg; }
+.lk__cta:active { scale: 0.98; }
+
+/* as linhas */
+.lk__lista { margin-top: 32px; border-top: 1px solid var(--fio); }
+.lk__linha {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--fio);
+  transition: border-color var(--dur-s) var(--ease);
+}
+.lk__linha-nome { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; transition: translate var(--dur-m) var(--out); }
+.lk__linha-nota { font-size: 12px; color: var(--apoio); text-align: right; }
+.lk__linha:hover .lk__linha-nome { translate: 8px 0; }
+
+/* saiu do forno */
+.lk__forno { margin-top: 40px; }
+.lk__rotulo { margin: 0 0 16px; font-family: 'Astralys', 'Unbounded', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--apoio); }
+.lk__grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 14px; }
+.lk__grade li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.lk__proj { display: grid; gap: 4px; }
+.lk__img { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; margin-bottom: 8px; background: var(--fio); }
+.lk__img img { width: 100%; height: 100%; object-fit: cover; transition: scale var(--dur-m) var(--out); }
+.lk__proj:hover .lk__img img { scale: 1.05; }
+.lk__proj-nome { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.lk__proj-url { font-size: 11px; color: var(--apoio); overflow-wrap: anywhere; }
+
+.lk__pe { margin-top: 56px; font-size: 11px; color: var(--apoio); text-align: center; }
+
+/* entrada: as peças sobem em sequência quando as fontes chegam */
+.lk > * { opacity: 0; translate: 0 24px; }
+.entrou .lk > * {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity var(--dur-m) var(--ease), translate var(--dur-m) var(--out);
+}
+.entrou .lk > :nth-child(2) { transition-delay: 0.07s; }
+.entrou .lk > :nth-child(3) { transition-delay: 0.14s; }
+.entrou .lk > :nth-child(4) { transition-delay: 0.21s; }
+.entrou .lk > :nth-child(5) { transition-delay: 0.28s; }
+.entrou .lk > :nth-child(6) { transition-delay: 0.35s; }
+.entrou .lk > :nth-child(7) { transition-delay: 0.42s; }
+.sem-entrada .lk > * { opacity: 1; translate: none; transition: none; }
+@media (hover: none) { .lk__linha:hover .lk__linha-nome, .lk__proj:hover .lk__img img { translate: none; scale: none; } }
