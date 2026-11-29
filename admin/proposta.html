@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proposta · piq. admin</title>
+  <meta name="theme-color" content="#121211">
+  <link rel="icon" href="/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/admin/admin.css">
+  <link rel="stylesheet" href="/src/admin/proposta.css">
+</head>
+<body class="adm adm--proposta">
+  <header class="adm__topo">
+    <a class="adm__marca" href="./">piq<span>.</span> <small>admin</small></a>
+    <nav class="adm__nav"><a href="./">Hub</a><a href="./contrato.html">Contrato</a><a href="./proposta.html" aria-current="page">Proposta</a></nav>
+  </header>
+
+  <main class="ct">
+    <section class="ct__form" aria-label="Dados da proposta">
+      <div class="fase">
+        <h2 class="fase__t"><span>1.</span> Cliente</h2>
+        <button type="button" class="link" data-do-contrato>Puxar cliente e plano do contrato</button>
+        <label class="campo" data-campo="cliente"><span>Nome do cliente</span><input name="cliente" autocomplete="off" placeholder="Ex.: Barbearia Navalha"></label>
+        <label class="campo" data-campo="apelido"><span>Como chamar o projeto</span><input name="apelido" autocomplete="off" placeholder="Ex.: Navalha"><small>Vira o título da página do plano: "O site da Navalha."</small></label>
+        <label class="campo" data-campo="cidade"><span>Cidade</span><input name="cidade" autocomplete="off" placeholder="Ex.: Rio de Janeiro, RJ"></label>
+        <label class="campo" data-campo="titulo"><span>Frase da capa</span><textarea name="titulo" rows="2"></textarea><small>Uma linha por quebra. Curta.</small></label>
+      </div>
+
+      <div class="fase">
+        <h2 class="fase__t"><span>2.</span> Prévia</h2>
+        <div class="seg" role="radiogroup" aria-label="Tem prévia">
+          <label><input type="radio" name="temPrevia" value="sim"><span>Tem prévia</span></label>
+          <label><input type="radio" name="temPrevia" value="nao"><span>Sem prévia</span></label>
+        </div>
+        <div data-so-previa>
+          <label class="campo" data-campo="link"><span>Link da prévia</span><input name="link" type="url" autocomplete="off" placeholder="https://..."></label>
+          <div class="campo" data-campo="print">
+            <span>Print da prévia</span>
+            <label class="arquivo"><input type="file" accept="image/*" data-print><span data-print-nome>Escolher imagem (16:9 fica melhor)</span></label>
+            <small>A imagem fica só neste navegador.</small>
+          </div>
+        </div>
+        <small data-sem-previa>Sem prévia, essa página some da proposta.</small>
+      </div>
+
+      <div class="fase">
+        <h2 class="fase__t"><span>3.</span> Plano e valor</h2>
+        <div class="seg seg--3" role="radiogroup" aria-label="Plano">
+          <label><input type="radio" name="plano" value="essencial"><span>Essencial</span></label>
+          <label><input type="radio" name="plano" value="completo"><span>Completo</span></label>
+          <label><input type="radio" name="plano" value="livre"><span>Sob medida</span></label>
+        </div>
+        <label class="campo" data-campo="nomePlano"><span>Nome do plano na proposta</span><input name="nomePlano" autocomplete="off"></label>
+        <label class="campo" data-campo="valor"><span>Valor</span><span class="rs"><i>R$</i><input name="valor" inputmode="decimal" autocomplete="off"></span></label>
+        <label class="campo"><span>Valor "de" (riscado, opcional)</span><span class="rs"><i>R$</i><input name="valorDe" inputmode="decimal" autocomplete="off" placeholder="deixe vazio para não mostrar"></span></label>
+        <label class="campo" data-campo="itens"><span>O que vem junto</span><textarea name="itens" rows="6"></textarea><small>Um item por linha.</small></label>
+        <label class="campo" data-campo="prazo"><span>Prazo</span><input name="prazo" autocomplete="off"></label>
+      </div>
+
+      <div class="fase">
+        <h2 class="fase__t"><span>4.</span> Pagamento e validade</h2>
+        <div class="seg seg--3" role="radiogroup" aria-label="Condição de pagamento">
+          <label><input type="radio" name="cond" value="metade"><span>50% + 50%</span></label>
+          <label><input type="radio" name="cond" value="vista"><span>À vista</span></label>
+          <label><input type="radio" name="cond" value="cartao"><span>Cartão</span></label>
+          <label><input type="radio" name="cond" value="nao"><span>Não mostrar</span></label>
+        </div>
+        <label class="campo" data-so-cartao><span>Parcelas sem juros (até)</span><input name="parcelas" type="number" min="2" max="12" class="num"></label>
+        <label class="campo" data-campo="validade"><span>Proposta válida por</span><span class="linha"><input name="validade" type="number" min="1" class="num"><span class="un">dias</span></span></label>
+        <label class="campo" data-campo="data"><span>Data da proposta</span><input name="data" type="date"></label>
+      </div>
+
+      <div class="fase">
+        <h2 class="fase__t"><span>5.</span> Opcionais</h2>
+        <p class="fase__nota">Marque o que oferecer. Sem nenhum marcado, a página de opcionais some.</p>
+        <div class="opcs" data-opcs></div>
+        <button type="button" class="btn btn--fino" data-opc-add>+ Outro opcional</button>
+      </div>
+
+      <div class="acoes">
+        <button type="button" class="btn btn--acido" data-pdf>↓ Baixar PDF</button>
+        <span class="faltam" data-faltam></span>
+        <div class="acoes__mais"><button type="button" class="link" data-zerar>Começar de novo</button></div>
+      </div>
+    </section>
+
+    <section class="ct__previa" aria-label="Prévia da proposta">
+      <div class="paginas" data-paginas></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/admin/proposta.js"></script>
+</body>
+</html>

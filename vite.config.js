@@ -29,6 +29,7 @@ export default defineConfig({
         links: resolve(import.meta.dirname, 'links.html'),
         admin: resolve(import.meta.dirname, 'admin/index.html'),
         contrato: resolve(import.meta.dirname, 'admin/contrato.html'),
+        proposta: resolve(import.meta.dirname, 'admin/proposta.html'),
       },
     },
   },
