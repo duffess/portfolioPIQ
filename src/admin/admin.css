@@ -155,20 +155,14 @@ input::placeholder, textarea::placeholder { color: rgb(242 241 234 / 0.3); }
   .passos .is-atual button { font-size: 11px; }
 }
 
-/* impressão: só o contrato, em A4, com "Página X de Y" no pé. Página com nome (a proposta tem a dela, deitada):
-   assim a ordem em que o build junta as folhas não importa. */
-@page contrato {
-  size: A4;
-  background: #fff;
-  margin: 22mm 20mm 24mm;
-  @bottom-center { content: 'Página ' counter(page) ' de ' counter(pages); font: 300 8pt 'Unbounded', Arial, sans-serif; color: #8a8a82; }
-}
+/* impressão: só o documento. O formato da folha (@page) fica em cada página: contrato-pagina.css (A4 em pé) e
+   proposta.css (A4 deitado). Página com nome faz o Chrome imprimir em pé e girar o conteúdo, então não use. */
 @media print {
   :root { color-scheme: light; }
   html, body.adm { background: #fff !important; }
   .adm__topo, .ct__form { display: none !important; }
   .ct { display: block; padding: 0; }
-  .folha { max-width: none; padding: 0; box-shadow: none; border-radius: 0; page: contrato; }
+  .folha { max-width: none; padding: 0; box-shadow: none; border-radius: 0; }
   .doc { font-size: 9.5pt; line-height: 1.65; }
   .doc h1 { font-size: 11.5pt; }
   .doc h2 { font-size: 9.5pt; }

@@ -102,12 +102,13 @@
 
 @media (max-width: 979px) { .adm--proposta .ct { grid-template-columns: 1fr; } }
 
-/* impressão: só as páginas, uma por folha, deitadas e sem margem (página com nome: a do contrato, em admin.css,
-   é outra, em pé e com "Página X de Y") */
-@page proposta { size: A4 landscape; margin: 0; }
+/* impressão: só as páginas, uma por folha, deitadas e sem margem. A regra é sem nome de propósito: com nome, o
+   Chrome imprime em pé e gira o conteúdo. O grão fica só na tela (em alguns leitores de PDF ele acinzenta a tinta). */
+@page { size: A4 landscape; margin: 0; }
 @media print {
   .adm--proposta .ct { display: block; padding: 0; }
   .paginas { display: block; zoom: 1 !important; }
-  .pg { width: 297mm; height: 210mm; box-shadow: none; break-after: page; page: proposta; }
+  .grao { display: none; }
+  .pg { width: 297mm; height: 210mm; box-shadow: none; break-after: page; }
   .pg:last-child { break-after: auto; }
 }
