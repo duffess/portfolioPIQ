@@ -33,35 +33,68 @@
     </div>
 
     <footer class="rodape">
-      <div class="rodape__linhas">
-        <nav class="rodape__col" aria-label="Rodapé">
-          <a class="rola" href="#manifesto" data-ancora><span class="rola__janela"><span class="rola__txt rola__txt--1">Manifesto</span><span class="rola__txt rola__txt--2" aria-hidden="true">Manifesto</span></span></a>
-          <a class="rola" href="#projetos" data-ancora><span class="rola__janela"><span class="rola__txt rola__txt--1">Projetos</span><span class="rola__txt rola__txt--2" aria-hidden="true">Projetos</span></span></a>
-          <a class="rola" href="#como" data-ancora><span class="rola__janela"><span class="rola__txt rola__txt--1">Como funciona</span><span class="rola__txt rola__txt--2" aria-hidden="true">Como funciona</span></span></a>
-        </nav>
-        <div class="rodape__col">
-          <a class="rola" href="https://wa.me/5521992217782?text=Oi!%20Vim%20pelo%20site%20da%20piq." target="_blank" rel="noopener" data-whatsapp><span class="rola__janela"><span class="rola__txt rola__txt--1">WhatsApp</span><span class="rola__txt rola__txt--2" aria-hidden="true">WhatsApp</span></span></a>
-          <a class="rola" href="https://instagram.com/somospiq" target="_blank" rel="noopener"><span class="rola__janela"><span class="rola__txt rola__txt--1">Instagram</span><span class="rola__txt rola__txt--2" aria-hidden="true">Instagram</span></span></a>
+      <!-- o painel do céu: a foto em preto e branco ganha as cores do tema (duas cores, no CSS); a borda de cima
+           é papel rasgado: a folha do fecho rasga e mostra o céu. O nome gigante e o Pingo moram dentro dele. A mão aponta para a chamada. -->
+      <div class="rodape__painel">
+        <picture class="rodape__ceu" aria-hidden="true">
+          <source media="(max-width: 760px)" srcset="/img/rodape-ceu-celular.webp" width="1000" height="1500">
+          <img src="/img/rodape-ceu.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+        </picture>
+        <svg class="rodape__rasgo" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+          <path class="rodape__fibra" d="M0 0 L0 18.5 L13 20.8 L28 23.7 L43 24.5 L57 26.8 L63 30.2 L77 31.0 L87 31.0 L101 31.0 L108 31.0 L122 30.5 L137 31.0 L143 27.5 L158 25.4 L168 24.7 L174 27.1 L189 26.4 L201 26.9 L209 25.0 L223 27.7 L237 25.7 L250 24.9 L264 24.7 L279 22.7 L290 23.0 L302 26.3 L309 23.4 L321 24.6 L328 23.4 L340 25.6 L354 27.4 L365 28.9 L371 31.0 L381 30.7 L388 29.5 L404 29.5 L419 30.2 L434 31.0 L440 29.1 L452 31.0 L457 31.0 L469 28.9 L484 27.5 L491 28.0 L501 31.0 L512 27.7 L528 28.2 L540 29.5 L556 28.5 L572 28.5 L581 31.0 L587 31.0 L595 31.0 L605 30.5 L615 31.0 L625 30.4 L638 28.4 L650 25.8 L665 22.8 L678 21.3 L691 19.1 L702 15.9 L712 14.8 L719 13.0 L725 13.0 L732 13.2 L742 16.4 L756 13.0 L762 13.0 L777 13.9 L793 15.1 L803 13.2 L818 15.2 L826 17.6 L835 16.1 L844 13.0 L854 14.0 L866 13.0 L873 14.0 L883 13.0 L893 13.0 L900 13.0 L912 13.0 L925 13.3 L939 13.0 L948 14.4 L959 13.0 L965 16.0 L978 14.5 L991 13.0 L1000 13.0 L1000 0Z"/>
+          <path class="rodape__papel" d="M0 0 L0 14.5 L15 13.0 L22 14.6 L33 13.4 L47 15.2 L58 16.5 L70 18.7 L77 17.8 L90 19.2 L96 20.5 L106 23.5 L120 20.8 L130 23.8 L143 24.8 L154 27.0 L169 26.1 L178 27.0 L187 24.6 L195 24.1 L203 27.0 L214 27.0 L229 23.9 L237 24.3 L247 23.8 L255 26.6 L260 25.7 L269 26.9 L284 27.0 L291 26.3 L299 25.4 L309 24.2 L320 25.0 L327 27.0 L337 27.0 L349 27.0 L360 27.0 L372 27.0 L382 27.0 L390 27.0 L398 25.8 L408 27.0 L422 24.3 L436 21.3 L446 18.9 L452 22.4 L459 23.3 L466 23.0 L477 20.5 L492 23.2 L507 25.8 L522 27.0 L530 23.6 L538 20.6 L543 21.4 L550 23.1 L561 24.4 L568 27.0 L576 26.1 L591 23.4 L601 20.0 L616 20.9 L631 17.6 L646 15.4 L662 15.8 L674 14.2 L682 12.2 L693 9.0 L707 10.4 L719 10.4 L725 9.0 L740 9.0 L753 11.8 L758 14.4 L772 17.9 L788 19.7 L797 18.0 L811 20.6 L820 18.8 L829 21.5 L840 20.5 L852 22.1 L861 23.7 L871 21.6 L879 25.0 L895 25.9 L910 27.0 L917 27.0 L923 27.0 L934 27.0 L950 26.9 L957 26.5 L964 27.0 L974 27.0 L985 27.0 L994 27.0 L999 25.6 L1000 25.6 L1000 0Z"/>
+        </svg>
+
+        <div class="rodape__grade">
+          <div class="rodape__marca-bloco">
+            <p class="rodape__marca">piq<span>.</span></p>
+            <p class="rodape__frase">Estúdio de sites. Atendemos no Brasil todo.<br>Se fala pique.</p>
+          </div>
+
+          <div class="rodape__chamada">
+            <p class="rodape__pergunta">Bora tirar o seu site do papel?</p>
+            <p class="rodape__apoio">Você fala direto com quem faz. A resposta sai no mesmo dia.</p>
+            <a class="pilula pilula--cheia" href="https://wa.me/5521992217782?text=Oi!%20Vim%20pelo%20site%20da%20piq." target="_blank" rel="noopener" data-whatsapp>
+              <span class="pilula__fundo" aria-hidden="true"></span>
+              <span>Chama no WhatsApp</span>
+              <span class="seta" aria-hidden="true"><svg viewBox="0 0 14 14"><use href="#seta"/></svg><svg viewBox="0 0 14 14"><use href="#seta"/></svg></span>
+            </a>
+          </div>
+
+          <div class="rodape__colunas">
+            <nav class="rodape__col" aria-label="Rodapé">
+              <p class="rodape__titulo">Navegar</p>
+              <a class="rola" href="#manifesto" data-ancora><span class="rola__janela"><span class="rola__txt rola__txt--1">Manifesto</span><span class="rola__txt rola__txt--2" aria-hidden="true">Manifesto</span></span></a>
+              <a class="rola" href="#projetos" data-ancora><span class="rola__janela"><span class="rola__txt rola__txt--1">Projetos</span><span class="rola__txt rola__txt--2" aria-hidden="true">Projetos</span></span></a>
+              <a class="rola" href="#como" data-ancora><span class="rola__janela"><span class="rola__txt rola__txt--1">Como funciona</span><span class="rola__txt rola__txt--2" aria-hidden="true">Como funciona</span></span></a>
+            </nav>
+            <div class="rodape__col">
+              <p class="rodape__titulo">Contato</p>
+              <a class="rola" href="https://wa.me/5521992217782?text=Oi!%20Vim%20pelo%20site%20da%20piq." target="_blank" rel="noopener" data-whatsapp><span class="rola__janela"><span class="rola__txt rola__txt--1">WhatsApp</span><span class="rola__txt rola__txt--2" aria-hidden="true">WhatsApp</span></span></a>
+              <a class="rola" href="https://instagram.com/somospiq" target="_blank" rel="noopener"><span class="rola__janela"><span class="rola__txt rola__txt--1">Instagram</span><span class="rola__txt rola__txt--2" aria-hidden="true">Instagram</span></span></a>
+            </div>
+          </div>
+
+          <div class="rodape__base">
+            <p>© 2026 piq.</p>
+            <a class="rola" href="#hero" data-ancora><span class="rola__janela"><span class="rola__txt rola__txt--1">Voltar ao topo ↑</span><span class="rola__txt rola__txt--2" aria-hidden="true">Voltar ao topo ↑</span></span></a>
+          </div>
         </div>
-        <p class="rodape__col rodape__nota">Atendemos no Brasil todo.<br>Se fala pique.</p>
-        <div class="rodape__col rodape__fim">
-          <p>© 2026 piq.</p>
-          <a class="rola" href="#hero" data-ancora><span class="rola__janela"><span class="rola__txt rola__txt--1">Voltar ao topo ↑</span><span class="rola__txt rola__txt--2" aria-hidden="true">Voltar ao topo ↑</span></span></a>
+
+        <!-- o nome gigante em "geada": nítido em cima, fosco para baixo, cortado pela base. Entra desfocado e ganha
+             foco quando chega à tela. O Pingo anda por cima com a rolagem e, no fim, pula e vira o ponto. -->
+        <div class="rodape__nome" aria-hidden="true" data-nome-gigante>
+          <span class="rodape__mascote" data-andarilho>
+            <img class="rodape__pingo" src="/img/mascote.svg" alt="" width="400" height="470" loading="lazy" decoding="async">
+            <img class="rodape__pingo rodape__pingo--bola" src="/img/mascote-bola.svg" alt="" width="400" height="470" loading="lazy" decoding="async">
+          </span>
+          <span class="rodape__palavra" data-geada>
+            <span class="rodape__letras">piq<span class="rodape__ponto" data-ponto>.</span></span>
+            <span class="rodape__letras rodape__fosco">piq<span class="rodape__ponto">.</span></span>
+          </span>
         </div>
       </div>
 
-      <!-- o nome gigante em "geada": nítido em cima, fosco para baixo, cortado pela base. Entra desfocado e ganha
-           foco quando chega à tela. O Pingo anda por cima com a rolagem e, no fim, pula e vira o ponto. -->
-      <div class="rodape__nome" aria-hidden="true" data-nome-gigante>
-        <span class="rodape__mascote" data-andarilho>
-          <img class="rodape__pingo" src="/img/mascote.svg" alt="" width="400" height="470" loading="lazy" decoding="async">
-          <img class="rodape__pingo rodape__pingo--bola" src="/img/mascote-bola.svg" alt="" width="400" height="470" loading="lazy" decoding="async">
-        </span>
-        <span class="rodape__palavra" data-geada>
-          <span class="rodape__letras">piq<span class="rodape__ponto" data-ponto>.</span></span>
-          <span class="rodape__letras rodape__fosco">piq<span class="rodape__ponto">.</span></span>
-        </span>
-      </div>
     </footer>
   </div>
 </section>

@@ -195,3 +195,102 @@
   .fecho__email { padding-top: 6px; }
   .rodape__nome { margin-top: 64px; }
 }
+
+/* ---------- o painel do céu (teste) ----------
+   A foto vem em preto e branco e ganha duas cores do tema: as sombras viram --noite, os claros viram --acento.
+   Um véu de --noite na esquerda segura a leitura do texto claro. A borda direita é papel rasgado (--papel, a folha). */
+.rodape__painel {
+  position: relative;
+  max-width: 1360px;
+  margin-inline: auto;
+  overflow: clip;
+  isolation: isolate;
+  color: var(--claro);
+  background: var(--noite);
+  border-radius: calc(6 * var(--su));
+}
+.rodape__ceu { position: absolute; inset: 0; z-index: -2; background: var(--acento); }
+.rodape__ceu img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%;
+  filter: grayscale(1) contrast(1.35) brightness(0.9);
+  mix-blend-mode: multiply;
+}
+.rodape__ceu::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgb(16 16 16 / 0.92) 0%, rgb(16 16 16 / 0.8) 34%, rgb(16 16 16 / 0.3) 58%, rgb(16 16 16 / 0.05) 100%);
+}
+.rodape__rasgo { position: absolute; top: 0; right: -1px; z-index: 1; width: clamp(28px, 4.5vw, 64px); height: 100%; pointer-events: none; }
+.rodape__papel { fill: var(--papel); }
+.rodape__fibra { fill: var(--papel); opacity: 0.45; }
+
+.rodape__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-areas: 'marca .' 'chamada .' 'colunas .' 'base base';
+  gap: calc(48 * var(--su)) calc(64 * var(--su));
+  padding: calc(64 * var(--su)) calc(56 * var(--su)) calc(32 * var(--su));
+  padding-right: calc(56 * var(--su) + clamp(28px, 4.5vw, 64px));
+  min-height: calc(620 * var(--su));
+}
+.rodape__marca-bloco { grid-area: marca; display: grid; align-content: start; gap: calc(20 * var(--su)); }
+.rodape__marca { font: 800 calc(64 * var(--su)) / 0.9 var(--sans); letter-spacing: -0.04em; }
+.rodape__marca span { color: var(--acento); }
+.rodape__frase { max-width: 30ch; font-size: 14px; line-height: 1.55; color: rgb(242 241 234 / 0.75); }
+
+.rodape__chamada { grid-area: chamada; display: grid; justify-items: start; gap: 14px; }
+.rodape__pergunta { font: 300 calc(34 * var(--su)) / 1.1 var(--serifa); letter-spacing: -0.02em; max-width: 16ch; }
+.rodape__apoio { font-size: 14px; line-height: 1.55; color: rgb(242 241 234 / 0.75); margin-bottom: 8px; }
+.rodape__painel .pilula--cheia { --fg: var(--claro); }
+
+.rodape__colunas { grid-area: colunas; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-self: end; max-width: 420px; }
+.rodape__titulo { font: 400 12px/1 var(--selo-fonte); letter-spacing: 0.08em; text-transform: uppercase; color: var(--acento); margin-bottom: 10px; }
+.rodape__painel .rodape__col { font-size: 13px; line-height: 1.5; font-weight: 450; text-transform: uppercase; }
+
+.rodape__base {
+  grid-area: base;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding-top: calc(20 * var(--su));
+  border-top: 1px solid rgb(242 241 234 / 0.18);
+  font-size: 12px; text-transform: uppercase; color: rgb(242 241 234 / 0.6);
+}
+.rodape__base .rola { color: var(--claro); }
+
+@media (max-width: 760px) {
+  .rodape__ceu img { object-position: 50% 100%; }
+  .rodape__ceu::after { background: linear-gradient(180deg, rgb(16 16 16 / 0.88) 0%, rgb(16 16 16 / 0.7) 55%, rgb(16 16 16 / 0.15) 100%); }
+  .rodape__grade {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'marca' 'chamada' 'colunas' 'base';
+    gap: 36px;
+    padding: 40px 24px 24px; padding-right: 48px;
+    min-height: 0;
+  }
+  .rodape__marca { font-size: 52px; }
+  .rodape__pergunta { font-size: 28px; }
+  .rodape__colunas { padding-top: 120px; }
+  .rodape__base { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- rodapé único: o céu de ponta a ponta, com o nome gigante dentro ---------- */
+.rodape { padding: 0; }
+.rodape__painel { max-width: none; border-radius: 0; margin-top: calc(24 * var(--su)); }
+.rodape__rasgo { top: -1px; right: auto; left: 0; width: 100%; height: clamp(18px, 2.6vw, 34px); }
+.rodape__grade {
+  max-width: calc(1200px + 2 * var(--ms));
+  margin-inline: auto;
+  padding: calc(120 * var(--su)) var(--ms) calc(32 * var(--su));
+  min-height: 0;
+}
+.rodape__ceu img { object-position: 78% 40%; }
+.rodape__ceu::after {
+  background:
+    linear-gradient(100deg, rgb(16 16 16 / 0.9) 0%, rgb(16 16 16 / 0.72) 34%, rgb(16 16 16 / 0.2) 60%, rgb(16 16 16 / 0) 100%),
+    linear-gradient(to bottom, rgb(16 16 16 / 0) 55%, rgb(16 16 16 / 0.55) 100%);
+}
+.rodape__painel .rodape__nome { color: var(--claro); margin-top: calc(24 * var(--su)); }
+.rodape__painel .rodape__fosco { opacity: 0.6; }
+@media (max-width: 760px) {
+  .rodape__grade { padding: 64px 24px 24px; }
+  .rodape__ceu img { object-position: 50% 100%; }
+  .rodape__painel .rodape__nome { margin-top: 48px; }
+}
