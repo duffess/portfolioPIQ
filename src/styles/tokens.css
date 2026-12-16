@@ -23,6 +23,7 @@
   --p-nado: #1f2b5e; /* Navalha: o azul do poste de barbeiro */
   --p-agulha: #c9a46a; /* Laranjeira Vaz: o dourado do ponto */
   --p-bruma: #e6e2db; /* Ombra: o papel do ateliê */
+  --p-dash: #0f172a; /* DASH: o azul-noite da interface */
 
   --u: min(calc(100vw / 1440), calc(100svh / 810), 2px);
   --su: min(1px, calc(100vw / 1280));

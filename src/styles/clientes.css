@@ -79,7 +79,7 @@
   :where(html:not(.is-scrolling):not(.toque)) .cel:hover .lg, .cel:focus-visible .lg, .cel.is-tocado .lg { transform: translateY(-9px); }
 }
 
-/* ---------- piq.: como funciona (3 passos) e planos (2 cartões), sobre a grade de células do kit ---------- */
+/* ---------- piq.: como funciona (3 passos), sobre a grade de células do kit ---------- */
 .como__passos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .passo {
   height: auto;
@@ -92,31 +92,12 @@
 .passo__n { color: var(--acento); font-size: calc(30 * var(--su)); }
 .passo__t { font: 800 calc(34 * var(--su)) / 1 var(--sans); letter-spacing: -0.04em; color: var(--claro); }
 .passo__d { font: 300 calc(16 * var(--su)) / 1.55 var(--sans); color: rgb(var(--claro-rgb) / 0.7); max-width: 26em; }
-.planos__topo { margin-top: calc(120 * var(--su)); }
-.planos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.plano {
-  height: auto;
-  min-height: calc(340 * var(--su));
-  place-items: start;
-  align-content: space-between;
-  gap: calc(22 * var(--su));
-  padding: calc(36 * var(--su));
-}
-.plano__nome { color: var(--acento); font-size: 15px; }
-.plano__preco { font: 800 calc(88 * var(--su)) / 0.9 var(--sans); letter-spacing: -0.05em; color: var(--claro); white-space: nowrap; }
-.plano__itens { font: 300 calc(16 * var(--su)) / 1.6 var(--sans); color: rgb(var(--claro-rgb) / 0.72); max-width: 30em; }
-.plano__pe { color: rgb(var(--claro-rgb) / 0.6); }
-.plano--forte { background: var(--acento); }
-.plano--forte :is(.plano__nome, .plano__preco, .plano__itens, .plano__pe) { color: var(--tinta); }
-:where(html:not(.is-scrolling):not(.toque)) .plano--forte:hover, .plano--forte:focus-visible, .plano--forte.is-tocado { background-color: var(--acento); }
-.planos__cta { margin-top: calc(40 * var(--su)); height: 52px; padding: 0 18px 0 26px; }
+.como__cta { margin-top: calc(40 * var(--su)); height: 52px; padding: 0 18px 0 26px; }
 
 @media (max-width: 899px) {
-  .como__passos, .planos { grid-template-columns: 1fr; }
-  .passo, .plano { min-height: 0; padding: 26px 22px; gap: 18px; }
+  .como__passos { grid-template-columns: 1fr; }
+  .passo { min-height: 0; padding: 26px 22px; gap: 18px; }
   .passo__n { font-size: 24px; }
   .passo__t { font-size: 28px; }
-  .passo__d, .plano__itens { font-size: 15px; }
-  .plano__preco { font-size: 56px; }
-  .planos__topo { margin-top: 88px; }
+  .passo__d { font-size: 15px; }
 }

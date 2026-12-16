@@ -1,6 +1,6 @@
 // Converte as imagens de origem (os PNG da pasta bruto/, ao lado deste script) nos arquivos que o site usa
 // (public/img/*.webp). uso, da raiz do projeto: node <pasta deste script>/imagens.mjs [nomes...]
-//   p-<projeto>-640.webp     os seis cartazes do portfólio, no tamanho das telas da vitrine e das miniaturas
+//   p-<projeto>-640.webp     os sete cartazes do portfólio, no tamanho das telas da vitrine e das miniaturas
 //   p-clico-1672 / -2880     o cartaz em destaque em tela cheia (a versão grande é ampliada e ganha grão fino de
 //                            novo, porque a ampliação amacia o pontilhado)
 //   r-1 … r-8.webp           os recortes que seguem o cursor no manifesto (em pé, quadrados e deitados)
@@ -17,7 +17,7 @@ const BRUTO = join(dirname(fileURLToPath(import.meta.url)), 'bruto'); // os PNG 
 const SAIDA = 'public/img'; // rode da raiz do projeto
 await mkdir(SAIDA, { recursive: true });
 
-const PROJETOS = ['clico', 'garoa', 'galope', 'nado', 'agulha', 'bruma'];
+const PROJETOS = ['clico', 'dash', 'garoa', 'galope', 'nado', 'agulha', 'bruma'];
 const pedidos = process.argv.slice(2);
 const quer = (nome) => !pedidos.length || pedidos.includes(nome);
 
@@ -29,7 +29,7 @@ const RASTRO = [
   ['nado', 0.04, 0.33, 0.52, 0.45],     // Navalha: o nome gigante
   ['agulha', 0.03, 0.48, 0.45, 0.47],   // Laranjeira Vaz: "ponto final."
   ['bruma', 0.27, 0.25, 0.5, 0.35],     // Ombra: o óculos
-  ['bruma', 0.03, 0.53, 0.62, 0.32],    // Ombra: o nome em serifa
+  ['dash', 0.19, 0.54, 0.47, 0.44],     // DASH: o resumo da agência (investimento, conversões, CPC, CTR)
   ['garoa', 0.02, 0.3, 0.45, 0.32],     // MARRA: "Vira quem tu é"
 ];
 
