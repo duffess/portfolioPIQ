@@ -19,11 +19,13 @@
   /* a cor de cada projeto do portfólio (as hastes da vitrine e os detalhes): não muda com o tema */
   --p-clico: #101010; /* o topo chapado do cartaz em destaque (o lambe) */
   --p-garoa: #d0171d; /* MARRA: o vermelho da faixa */
-  --p-galope: #8b2332; /* Aury Lopes Jr.: o bordô do botão */
+  --p-caio: #ff5533; /* Caio Lemos: o laranja do "Plano" */
   --p-nado: #1f2b5e; /* Navalha: o azul do poste de barbeiro */
   --p-agulha: #c9a46a; /* Laranjeira Vaz: o dourado do ponto */
-  --p-bruma: #e6e2db; /* Ombra: o papel do ateliê */
+  --p-seam: #c9a552; /* Seam: o dourado do botão */
+  --p-arena: #8fd14f; /* Arena 807: o verde do botão */
   --p-dash: #0f172a; /* DASH: o azul-noite da interface */
+  --p-reserva: #f07a2a; /* ReservaÊ: o laranja do botão "Nova reserva" */
 
   --u: min(calc(100vw / 1440), calc(100svh / 810), 2px);
   --su: min(1px, calc(100vw / 1280));

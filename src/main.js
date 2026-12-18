@@ -10,6 +10,7 @@ import { rastro, LIMITE } from './motion/rastro.js';
 import { topo } from './motion/topo.js';
 import { fecho } from './motion/fecho.js';
 import { interacoes } from './motion/interacoes.js';
+import { cases } from './motion/case.js';
 import './motion/rolando.js';
 
 const html = document.documentElement;
@@ -63,6 +64,7 @@ async function iniciar() {
   const f = fecho();
   giros();
   interacoes();
+  cases();
   revelacoes(document, {});
 
   // um desenho por quadro, lido da posição da rolagem (o palco, o topo e o rastro dependem dela)

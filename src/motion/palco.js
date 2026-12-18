@@ -257,9 +257,12 @@ export function palco() {
     primeiro = false;
   }
 
-  // ---------- telas clicáveis: o clique leva a fila até ela ----------
+  // ---------- telas clicáveis: o clique leva a fila até ela; na tela da vez, abre o case (case.js) ----------
+  const abreCase = (i) => document.dispatchEvent(new CustomEvent('case:abre', { detail: i }));
+  lado.querySelector('[data-abre-case]')?.addEventListener('click', () => abreCase(Math.max(0, ativo)));
   telas.forEach((t, i) => {
     t.querySelector('button')?.addEventListener('click', () => {
+      if (i === ativo) { abreCase(i); return; }
       if (eixo === 'x') { trilho.scrollTo({ left: i * passoFila, behavior: REDUZIDO ? 'instant' : 'smooth' }); return; }
       const alvo = estadoPalco.topo + (T.fila + (i / (telas.length - 1)) * (T.fim - T.fila)) * vh;
       irPara(alvo);

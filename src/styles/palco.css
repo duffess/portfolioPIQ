@@ -109,7 +109,7 @@
   --tela-larg: calc(292 * var(--u));
   --tela-alt: calc(var(--tela-larg) * 9 / 16);
   --vao: calc(20 * var(--u));
-  --haste: calc(15 * var(--u));
+  --haste: calc(8 * var(--u));
   position: absolute;
   inset: 0;
   transform-origin: 50% 50%;
@@ -205,7 +205,14 @@ button.tela__img { cursor: pointer; }
   color: var(--claro);
 }
 .vitrine__oque { color: rgb(var(--claro-rgb) / 0.66); }
-.vitrine__cta { margin-top: calc(10 * var(--u)); height: 48px; padding: 0 16px 0 24px; --fg: var(--claro); }
+.vitrine__acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: calc(10 * var(--u)); }
+.vitrine__cta { height: 48px; padding: 0 16px 0 24px; --fg: var(--claro); }
+/* abre o painel do case da tela da vez (case.js) */
+.vitrine__case { height: 48px; padding: 0 18px 0 22px; gap: 14px; }
+.vitrine__mais { position: relative; width: 12px; height: 12px; flex: none; transition: rotate var(--dur-m) var(--io); }
+.vitrine__mais::before, .vitrine__mais::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; translate: -50% -50%; }
+.vitrine__mais::after { rotate: 90deg; }
+:where(html:not(.is-scrolling):not(.toque)) .vitrine__case:hover .vitrine__mais, .vitrine__case:focus-visible .vitrine__mais { rotate: 90deg; }
 /* o nome e o tipo do projeto da vez: uma fita com os textos de todas as telas dentro de uma máscara de uma linha
    (palco.js monta a fita, põe --i, o índice da vez, e acende o texto da vez com .is-vez). As duas transições mudam
    de alvo no meio do caminho sem tranco. */
@@ -338,7 +345,7 @@ button.tela__img { cursor: pointer; }
 
   /* a vitrine de pé: a palavra desce a tela (escrita vertical), a vaga fica a 57% da altura e a fila é um trilho
      que se arrasta de lado com o dedo (rolagem nativa, com encaixe em cada tela) */
-  .vitrine__camera { --tela-larg: calc(300 * var(--u)); --vao: calc(12 * var(--u)); --haste: calc(14 * var(--u)); --vaga-y: calc(0.57 * var(--vh, 100svh)); }
+  .vitrine__camera { --tela-larg: calc(300 * var(--u)); --vao: calc(12 * var(--u)); --haste: calc(8 * var(--u)); --vaga-y: calc(0.57 * var(--vh, 100svh)); }
   .vitrine__palavra {
     left: 50%;
     right: auto;
@@ -388,11 +395,16 @@ button.tela__img { cursor: pointer; }
     align-items: center;
     gap: 2px 14px;
   }
-  .vitrine__nome { font-size: 32px; grid-column: 1; }
-  .vitrine__oque { grid-column: 1; }
+  /* o nome mais comprido (Laranjeira Vaz, ~8,7 em) cabe ao lado dos dois botões redondos */
+  .vitrine__nome { font-size: min(32px, calc((100vw - 166px) / 8.7)); grid-column: 1; justify-self: stretch; min-width: 0; }
+  .vitrine__oque { grid-column: 1; justify-self: stretch; min-width: 0; }
   /* o botão vira um círculo só com a seta (o texto continua lá para o leitor de tela) */
-  .vitrine__cta { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; width: 52px; height: 52px; padding: 0; justify-content: center; gap: 0; }
-  .vitrine__cta > span:not(.seta):not(.pilula__fundo) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .vitrine__acoes { grid-column: 2; grid-row: 1 / span 2; flex-wrap: nowrap; margin-top: 0; }
+  .vitrine__cta, .vitrine__case { width: 52px; height: 52px; padding: 0; justify-content: center; gap: 0; }
+  .vitrine__cta > span:not(.seta):not(.pilula__fundo),
+  .vitrine__case > span:not(.vitrine__mais):not(.pilula__fundo) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .vitrine__mais { width: 16px; height: 16px; }
+  .vitrine__mais::before, .vitrine__mais::after { width: 16px; }
   .vitrine__cta .seta { width: 16px; height: 16px; }
 
   /* o nome do projeto no celular: a legenda sobe para cima do nome, tudo numa coluna (não se cruzam em tela baixa) */

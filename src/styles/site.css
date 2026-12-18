@@ -8,6 +8,7 @@
 @import './clientes.css';
 @import './fecho.css';
 @import './menu.css';
+@import './case.css';
 /* fontes da piq.: Unbounded (variável, 200–900, OFL) e Astralys (só caixa alta, rótulos) */
 @font-face { font-family: 'Unbounded'; src: url('/fonts/Unbounded.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
 @font-face { font-family: 'Astralys'; src: url('/fonts/Astralys.woff2') format('woff2'); font-weight: 400; font-display: swap; }

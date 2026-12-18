@@ -1,0 +1,186 @@
+/* O painel de case (case.html + case.js): uma folha escura de tela cheia que sobe por cima da página, como o menu
+   do celular (o mesmo corte, a mesma curva). Dentro dela a rolagem é a nativa (data-lenis-prevent); a página fica
+   parada por trás (trava() do rolagem.js). Os textos entram com as entradas da casa (texto.js). */
+
+.case {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--noite);
+  color: var(--claro);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--dur-m) var(--io);
+}
+.case.is-aberto { clip-path: inset(0 0 0 0); }
+.case::backdrop { background: transparent; }
+.case:focus { outline: none; }
+
+.case__folha {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--ms) calc(72 * var(--su));
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--claro-rgb) / 0.25) transparent;
+}
+
+/* a barra de cima fica presa enquanto o case rola */
+.case__barra {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 calc(-1 * var(--ms));
+  padding: 20px var(--ms);
+  background: linear-gradient(var(--noite) 62%, rgb(16 16 16 / 0));
+}
+.case__conta { color: var(--fg-2); }
+.case__conta span { color: var(--claro); }
+.case__nav { display: flex; gap: 8px; }
+.case__seta { width: 44px; padding: 0; justify-content: center; gap: 0; }
+.case__seta .seta { rotate: 45deg; }
+.case__seta--ant .seta { rotate: -135deg; }
+.case__fecha { gap: 14px; padding: 0 18px 0 22px; }
+.case__x { position: relative; width: 12px; height: 12px; flex: none; transition: rotate var(--dur-m) var(--io); }
+.case__x::before, .case__x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 15px; height: 1.5px; background: currentColor; translate: -50% -50%; rotate: 45deg; }
+.case__x::after { rotate: -45deg; }
+:where(html:not(.is-scrolling):not(.toque)) .case__fecha:hover .case__x, .case__fecha:focus-visible .case__x { rotate: 90deg; }
+
+.case__item, .case__pe { max-width: 1240px; margin-inline: auto; }
+
+.case__cabeca {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: calc(48 * var(--su));
+  align-items: end;
+  padding: calc(48 * var(--su)) 0 calc(44 * var(--su));
+}
+.case__nome {
+  font-family: var(--sans);
+  font-size: calc(104 * var(--su));
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--claro);
+  perspective: 600px;
+}
+.case__oque { margin-top: 18px; color: var(--fg-2); }
+.case__resumo {
+  max-width: 28em;
+  font-size: max(16px, calc(21 * var(--su)));
+  line-height: 1.5;
+  font-weight: 300;
+  color: rgb(var(--claro-rgb) / 0.9);
+}
+
+/* o cartaz grande, na cor do projeto enquanto carrega */
+.case__capa {
+  aspect-ratio: 16 / 9;
+  border-radius: calc(20 * var(--su));
+  overflow: clip;
+  background: var(--cor, var(--noite));
+}
+.case__capa img { width: 100%; height: 100%; object-fit: cover; }
+
+.case__fichas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: calc(40 * var(--su)) 0;
+  border-bottom: 1px solid var(--fio);
+}
+.case__fichas dt { margin-bottom: 10px; color: var(--fg-2); }
+.case__fichas dd { margin: 0; font-size: max(15px, calc(17 * var(--su))); line-height: 1.4; font-weight: 500; }
+
+.case__blocos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(64 * var(--su));
+  padding: calc(56 * var(--su)) 0;
+}
+.case__bloco h3 { margin-bottom: 20px; color: var(--fg-2); }
+.case__bloco p { font-size: max(17px, calc(21 * var(--su))); line-height: 1.5; font-weight: 300; }
+.case__bloco ul { counter-reset: item; }
+.case__bloco li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  padding: 14px 0;
+  border-top: 1px solid var(--fio);
+  font-size: max(15px, calc(17 * var(--su)));
+  line-height: 1.45;
+}
+.case__bloco li:last-child { border-bottom: 1px solid var(--fio); }
+.case__bloco li::before {
+  content: counter(item, decimal-leading-zero);
+  counter-increment: item;
+  padding-top: 0.25em;
+  font-family: var(--selo-fonte);
+  font-size: 12px;
+  color: var(--acento);
+}
+
+.case__galeria { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(20 * var(--su)); }
+.case__galeria img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: calc(16 * var(--su)); background: var(--cor, var(--noite)); }
+
+.case__pe {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: calc(72 * var(--su));
+  padding-top: calc(36 * var(--su));
+  border-top: 1px solid var(--fio);
+}
+.case__proximo { display: grid; gap: 10px; justify-items: start; text-align: left; }
+.case__proximo .rotulo { color: var(--fg-2); }
+.case__proximo-nome {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-family: var(--sans);
+  font-size: calc(56 * var(--su));
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  transition: translate var(--dur-m) var(--out);
+}
+.case__proximo-nome .seta { width: 0.5em; height: 0.5em; rotate: 45deg; }
+:where(html:not(.is-scrolling):not(.toque)) .case__proximo:hover .case__proximo-nome, .case__proximo:focus-visible .case__proximo-nome { translate: 12px 0; }
+:where(html:not(.is-scrolling):not(.toque)) .case__proximo:hover .seta svg:nth-child(1), .case__proximo:focus-visible .seta svg:nth-child(1) { transform: translate(110%, -110%); }
+:where(html:not(.is-scrolling):not(.toque)) .case__proximo:hover .seta svg:nth-child(2), .case__proximo:focus-visible .seta svg:nth-child(2) { transform: translate(0, 0); }
+.case__pe .pilula--cheia { height: 52px; padding: 0 18px 0 26px; }
+
+@media (prefers-reduced-motion: reduce) { .case { transition: none; } }
+
+/* ---------- celular ---------- */
+@media (max-width: 899px) {
+  .case__folha { padding: 0 20px calc(40px + env(safe-area-inset-bottom, 0px)); }
+  .case__barra { margin: 0 -20px; padding: 14px 20px; }
+  .case__conta { font-size: 11px; }
+  .case__fecha { padding: 0 14px 0 18px; }
+  .case__fecha > span:not(.pilula__fundo):not(.case__x) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .case__fecha { width: 44px; padding: 0; justify-content: center; gap: 0; }
+  .case__cabeca { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 24px 0 28px; }
+  .case__nome { font-size: 46px; }
+  .case__oque { margin-top: 12px; }
+  .case__resumo { font-size: 16px; }
+  .case__capa { border-radius: 14px; }
+  .case__fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding: 28px 0; }
+  .case__blocos { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 36px 0; }
+  .case__bloco p { font-size: 17px; }
+  .case__galeria { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .case__galeria img { border-radius: 12px; }
+  .case__pe { flex-direction: column; align-items: stretch; gap: 28px; margin-top: 44px; padding-top: 28px; }
+  .case__proximo-nome { font-size: 34px; }
+  .case__pe .pilula--cheia { justify-content: space-between; }
+}

@@ -1,0 +1,359 @@
+<!-- O painel de case: abre por cima da página quando se clica na tela da vez da vitrine (ou em "Ver o case").
+     Um <article> por projeto, na MESMA ORDEM das telas [data-tela] do palco.html (case.js liga um ao outro pelo índice).
+     Nada de link para o site do cliente: o case conta o projeto aqui dentro.
+     Para trocar os textos: o nome, o tipo, o resumo, as quatro fichas, o desafio e a lista do que foi feito.
+     Prints extras: public/img/case-<projeto>-<n>.webp (gerados pelo arquivos/fonte/imagens.mjs). -->
+<dialog class="case s-noite" data-case aria-labelledby="case-nome-1">
+  <div class="case__folha" data-case-folha data-lenis-prevent>
+    <div class="case__barra">
+      <p class="rotulo case__conta">( case ) <span data-case-conta>01 / 09</span></p>
+      <div class="case__nav">
+        <button class="pilula case__seta case__seta--ant" type="button" data-case-ant aria-label="Case anterior">
+          <span class="pilula__fundo" aria-hidden="true"></span>
+          <span class="seta" aria-hidden="true"><svg viewBox="0 0 14 14"><use href="#seta"/></svg><svg viewBox="0 0 14 14"><use href="#seta"/></svg></span>
+        </button>
+        <button class="pilula case__seta" type="button" data-case-prox aria-label="Próximo case">
+          <span class="pilula__fundo" aria-hidden="true"></span>
+          <span class="seta" aria-hidden="true"><svg viewBox="0 0 14 14"><use href="#seta"/></svg><svg viewBox="0 0 14 14"><use href="#seta"/></svg></span>
+        </button>
+        <button class="pilula case__fecha" type="button" data-fecha-case autofocus>
+          <span class="pilula__fundo" aria-hidden="true"></span>
+          <span>Fechar</span>
+          <span class="case__x" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 1 · piq. -->
+    <article class="case__item" data-case-item data-nome="piq." style="--cor: var(--p-clico)" hidden>
+      <header class="case__cabeca">
+        <div>
+          <h2 class="case__nome" id="case-nome-1" data-case-h>piq.</h2>
+          <p class="rotulo case__oque" data-case-p>Identidade, site e campanha</p>
+        </div>
+        <p class="case__resumo" data-case-p>A nossa própria marca: nome, identidade, mascote, este site e uma campanha de lambe, tudo feito do zero por quem vai fazer o seu.</p>
+      </header>
+      <figure class="case__capa" data-case-janela><img src="/img/p-clico-1280.webp" alt="Cartaz em ácido sobre preto: uma mão passa o rolo de cola num lambe com o Pingo" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <dl class="case__fichas" data-case-ctn>
+        <div><dt class="rotulo">Tipo</dt><dd>Marca própria</dd></div>
+        <div><dt class="rotulo">Setor</dt><dd>Estúdio de tecnologia</dd></div>
+        <div><dt class="rotulo">Entrega</dt><dd>Identidade, site e campanha</dd></div>
+        <div><dt class="rotulo">Ano</dt><dd>2026</dd></div>
+      </dl>
+      <div class="case__blocos">
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o desafio )</h3>
+          <p>Ser um estúdio de tecnologia sem cara de empresa de TI: uma marca com jeito de rua, que fala simples e dá vontade de chamar no WhatsApp.</p>
+        </section>
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o que a gente fez )</h3>
+          <ul>
+            <li>Nome e assinatura: piq., se fala pique</li>
+            <li>Identidade em papel, tinta e ácido, com a Unbounded</li>
+            <li>O Pingo, o mascote que pulou de cima do i</li>
+            <li>Este site, com a vitrine de projetos que você está vendo</li>
+            <li>Cartazes de lambe para a campanha</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <!-- 2 · DASH -->
+    <article class="case__item" data-case-item data-nome="DASH" style="--cor: var(--p-dash)" hidden>
+      <header class="case__cabeca">
+        <div>
+          <h2 class="case__nome" id="case-nome-2" data-case-h>DASH</h2>
+          <p class="rotulo case__oque" data-case-p>Sistema · relatórios de mídia</p>
+        </div>
+        <p class="case__resumo" data-case-p>Um SaaS para gestores de tráfego e agências: junta as campanhas de todos os clientes num painel só, fácil de ler, e gera o relatório em dois cliques.</p>
+      </header>
+      <figure class="case__capa" data-case-janela><img src="/img/p-dash-1280.webp" alt="Visão geral do DASH: investimento, conversões, CPC e CTR das campanhas de uma agência, com o insight da IA ao lado" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <dl class="case__fichas" data-case-ctn>
+        <div><dt class="rotulo">Tipo</dt><dd>SaaS</dd></div>
+        <div><dt class="rotulo">Para quem</dt><dd>Gestores de tráfego e agências</dd></div>
+        <div><dt class="rotulo">Entrega</dt><dd>Produto, interface e sistema</dd></div>
+        <div><dt class="rotulo">Integra</dt><dd>Google Ads e Meta Ads</dd></div>
+      </dl>
+      <div class="case__blocos">
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o desafio )</h3>
+          <p>Quem cuida da mídia de vários clientes perde horas abrindo conta por conta e montando relatório na mão. O DASH põe tudo num lugar só.</p>
+        </section>
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o que a gente fez )</h3>
+          <ul>
+            <li>Visão geral da agência: investimento, conversões, CPC e CTR</li>
+            <li>Clientes e campanhas organizados num só espaço de trabalho</li>
+            <li>Relatório pronto em dois cliques</li>
+            <li>Destaque do dia: a campanha que merece atenção</li>
+            <li>Insight da IA sobre os dados de cada cliente</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <!-- 3 · ReservaÊ -->
+    <article class="case__item" data-case-item data-nome="ReservaÊ" style="--cor: var(--p-reserva)" hidden>
+      <header class="case__cabeca">
+        <div>
+          <h2 class="case__nome" id="case-nome-reserva" data-case-h>ReservaÊ</h2>
+          <p class="rotulo case__oque" data-case-p>Sistema · reservas de restaurante</p>
+        </div>
+        <p class="case__resumo" data-case-p>Um SaaS de reservas automáticas para restaurantes: o cliente reserva pelo link e a equipe acompanha o turno inteiro num painel só. Mais mesas, menos preocupação.</p>
+      </header>
+      <figure class="case__capa" data-case-janela><img src="/img/p-reserva-1280.webp" alt="Painel do ReservaÊ: as reservas do turno de um restaurante em cartões, com horário, pessoas, setor e status" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <dl class="case__fichas" data-case-ctn>
+        <div><dt class="rotulo">Tipo</dt><dd>SaaS</dd></div>
+        <div><dt class="rotulo">Para quem</dt><dd>Restaurantes e bares</dd></div>
+        <div><dt class="rotulo">Entrega</dt><dd>Produto, interface e sistema</dd></div>
+        <div><dt class="rotulo">Reservas</dt><dd>Pelo link e pela equipe</dd></div>
+      </dl>
+      <div class="case__blocos">
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o desafio )</h3>
+          <p>Reserva anotada em caderno e no WhatsApp se perde na hora do movimento. O ReservaÊ recebe as reservas sozinho e mostra, a cada instante, quem chega, quantos são e onde vão sentar.</p>
+        </section>
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o que a gente fez )</h3>
+          <ul>
+            <li>Link de reserva para o cliente; o que chega por ele vem marcado</li>
+            <li>Reservas do turno em cartões: horário, pessoas, setor, telefone e observações</li>
+            <li>Status em um toque: aguardando, mesa pronta, chegou e finalizada</li>
+            <li>Contadores do dia, busca por cliente, telefone ou setor e filtros</li>
+            <li>Resumo do dia, equipe e configurações do restaurante</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <!-- 4 · MARRA -->
+    <article class="case__item" data-case-item data-nome="MARRA" style="--cor: var(--p-garoa)" hidden>
+      <header class="case__cabeca">
+        <div>
+          <h2 class="case__nome" id="case-nome-3" data-case-h>MARRA</h2>
+          <p class="rotulo case__oque" data-case-p>Site · moda carioca</p>
+        </div>
+        <p class="case__resumo" data-case-p>Site de uma marca de streetwear do Rio. Ele fala como a marca: pouca explicação, muita atitude, e o drop mostrado em cena.</p>
+      </header>
+      <figure class="case__capa" data-case-janela><img src="/img/p-garoa-1280.webp" alt="Primeira tela do site da MARRA: “Vira quem tu é” ao lado de um olho em close, banhado de vermelho" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <dl class="case__fichas" data-case-ctn>
+        <div><dt class="rotulo">Tipo</dt><dd>Site de marca</dd></div>
+        <div><dt class="rotulo">Setor</dt><dd>Moda · streetwear</dd></div>
+        <div><dt class="rotulo">Entrega</dt><dd>Direção de arte, design e desenvolvimento</dd></div>
+        <div><dt class="rotulo">Ano</dt><dd>2026</dd></div>
+      </dl>
+      <div class="case__blocos">
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o desafio )</h3>
+          <p>Mostrar o drop do jeito que a marca é: nada de catálogo sem graça, e sim os looks em cena e as peças para virar na mão.</p>
+        </section>
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o que a gente fez )</h3>
+          <ul>
+            <li>Os looks: oito looks em fila, peça por peça</li>
+            <li>Na arara: as camisetas do drop em 3D, para arrastar e girar</li>
+            <li>Manifesto em tela cheia que se escreve com a rolagem</li>
+            <li>“Em movimento”: a campanha em fotos de rua</li>
+            <li>Cadastro de e-mail para avisar de cada drop</li>
+          </ul>
+        </section>
+      </div>
+      <div class="case__galeria" data-case-ctn>
+        <img src="/img/case-garoa-1.webp" alt="Seção Os looks do site da MARRA: oito looks em fila, com o do meio em destaque" width="1280" height="720" loading="lazy" decoding="async">
+        <img src="/img/case-garoa-2.webp" alt="Seção Em movimento do site da MARRA: foto de rua em vermelho com “Marra é instinto”" width="1280" height="720" loading="lazy" decoding="async">
+      </div>
+    </article>
+
+    <!-- 5 · Caio Lemos -->
+    <article class="case__item" data-case-item data-nome="Caio Lemos" style="--cor: var(--p-caio)" hidden>
+      <header class="case__cabeca">
+        <div>
+          <h2 class="case__nome" id="case-nome-4" data-case-h>Caio Lemos</h2>
+          <p class="rotulo case__oque" data-case-p>Site · nutrição esportiva</p>
+        </div>
+        <p class="case__resumo" data-case-p>Site para um nutricionista esportivo de Volta Redonda que atende presencial e online. A ideia em uma frase: comida com plano de treino.</p>
+      </header>
+      <figure class="case__capa" data-case-janela><img src="/img/p-caio-1280.webp" alt="Primeira tela do site de Caio Lemos: “Comida com plano de treino” ao lado de uma atleta sobre fundo azul" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <dl class="case__fichas" data-case-ctn>
+        <div><dt class="rotulo">Tipo</dt><dd>Site</dd></div>
+        <div><dt class="rotulo">Setor</dt><dd>Saúde · nutrição esportiva</dd></div>
+        <div><dt class="rotulo">Entrega</dt><dd>Design e desenvolvimento</dd></div>
+        <div><dt class="rotulo">Atende</dt><dd>Presencial e online</dd></div>
+      </dl>
+      <div class="case__blocos">
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o desafio )</h3>
+          <p>Falar com o atleta amador, que treina sério sem viver do esporte, e mostrar que o plano muda com a temporada, sem virar aula de nutrição.</p>
+        </section>
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o que a gente fez )</h3>
+          <ul>
+            <li>Modalidades com filtro; cada cartão abre o WhatsApp já com o esporte</li>
+            <li>Periodização interativa: o prato muda com a fase do treino</li>
+            <li>“Quatro voltas na pista”: a consulta passo a passo</li>
+            <li>Bioimpedância explicada numa barra que se toca</li>
+            <li>Planos presenciais e online, e um formulário que cai no WhatsApp</li>
+          </ul>
+        </section>
+      </div>
+      <div class="case__galeria" data-case-ctn>
+        <img src="/img/case-caio-1.webp" alt="Seção de periodização do site de Caio Lemos: “O prato muda com a temporada” e as barras de cada fase" width="1280" height="720" loading="lazy" decoding="async">
+        <img src="/img/case-caio-2.webp" alt="Seção Como funciona do site de Caio Lemos: “Quatro voltas na pista” com uma pista de atletismo" width="1280" height="720" loading="lazy" decoding="async">
+      </div>
+    </article>
+
+    <!-- 6 · Navalha -->
+    <article class="case__item" data-case-item data-nome="Navalha" style="--cor: var(--p-nado)" hidden>
+      <header class="case__cabeca">
+        <div>
+          <h2 class="case__nome" id="case-nome-5" data-case-h>Navalha</h2>
+          <p class="rotulo case__oque" data-case-p>Site conceito · barbearia</p>
+        </div>
+        <p class="case__resumo" data-case-p>Site conceito para uma barbearia de bairro: o nome do tamanho de um letreiro e o agendamento a um toque, no WhatsApp.</p>
+      </header>
+      <figure class="case__capa" data-case-janela><img src="/img/p-nado-1280.webp" alt="Primeira tela do site conceito da Navalha: o nome gigante e o selo “agendar no zap”" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <dl class="case__fichas" data-case-ctn>
+        <div><dt class="rotulo">Tipo</dt><dd>Site conceito</dd></div>
+        <div><dt class="rotulo">Setor</dt><dd>Barbearia</dd></div>
+        <div><dt class="rotulo">Entrega</dt><dd>Design e desenvolvimento</dd></div>
+        <div><dt class="rotulo">Agenda</dt><dd>Pelo WhatsApp</dd></div>
+      </dl>
+      <div class="case__blocos">
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o desafio )</h3>
+          <p>Barbearia vive de cadeira ocupada. O site precisa fazer uma coisa muito bem: levar o cliente para o WhatsApp.</p>
+        </section>
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o que a gente fez )</h3>
+          <ul>
+            <li>O nome em letreiro gigante, ocupando a primeira tela</li>
+            <li>Selo “agendar no zap” sempre à mão</li>
+            <li>Aberto ou fechado agora, logo no topo</li>
+            <li>Tabela de preços, o ritual e os barbeiros</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <!-- 7 · Seam -->
+    <article class="case__item" data-case-item data-nome="Seam" style="--cor: var(--p-seam)" hidden>
+      <header class="case__cabeca">
+        <div>
+          <h2 class="case__nome" id="case-nome-6" data-case-h>Seam</h2>
+          <p class="rotulo case__oque" data-case-p>Site conceito · SaaS de IA</p>
+        </div>
+        <p class="case__resumo" data-case-p>Estudo de design para um SaaS que vigia a IA em produção: acha a alucinação, mostra onde o modelo rachou e sugere o conserto.</p>
+      </header>
+      <figure class="case__capa" data-case-janela><img src="/img/p-seam-1280.webp" alt="Primeira tela do site do Seam: “Seu modelo vai rachar.” sobre uma íris em preto e branco" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <dl class="case__fichas" data-case-ctn>
+        <div><dt class="rotulo">Tipo</dt><dd>Site conceito</dd></div>
+        <div><dt class="rotulo">Setor</dt><dd>Tecnologia · IA</dd></div>
+        <div><dt class="rotulo">Entrega</dt><dd>Direção de arte, design e desenvolvimento</dd></div>
+        <div><dt class="rotulo">Ideia</dt><dd>Kintsugi: rachar e remendar a ouro</dd></div>
+      </dl>
+      <div class="case__blocos">
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o desafio )</h3>
+          <p>Fazer um produto técnico, avaliação de modelos de IA, caber numa ideia que se entende num segundo: toda IA racha.</p>
+        </section>
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o que a gente fez )</h3>
+          <ul>
+            <li>Conceito de kintsugi: estátuas rachadas e remendadas a ouro</li>
+            <li>Título que racha na abertura da página</li>
+            <li>Painel de exemplo com a falha marcada e o conserto pronto</li>
+            <li>Planos Fio, Costura e Ouro, nomeados dentro da ideia</li>
+            <li>A integração em três linhas de código, na própria página</li>
+          </ul>
+        </section>
+      </div>
+      <div class="case__galeria" data-case-ctn>
+        <img src="/img/case-seam-1.webp" alt="Seção do site do Seam: “Toda IA racha” ao lado de um busto rachado com veios dourados" width="1280" height="720" loading="lazy" decoding="async">
+        <img src="/img/case-seam-2.webp" alt="Seção do site do Seam: “Da chamada ao conserto” em três passos com fotos em preto e branco" width="1280" height="720" loading="lazy" decoding="async">
+      </div>
+    </article>
+
+    <!-- 8 · Laranjeira Vaz -->
+    <article class="case__item" data-case-item data-nome="Laranjeira Vaz" style="--cor: var(--p-agulha)" hidden>
+      <header class="case__cabeca">
+        <div>
+          <h2 class="case__nome" id="case-nome-7" data-case-h>Laranjeira Vaz</h2>
+          <p class="rotulo case__oque" data-case-p>Site conceito · advocacia</p>
+        </div>
+        <p class="case__resumo" data-case-p>Site conceito para um escritório de advocacia empresarial, de família e sucessões no Rio: sóbrio, direto e sem juridiquês.</p>
+      </header>
+      <figure class="case__capa" data-case-janela><img src="/img/p-agulha-1280.webp" alt="Primeira tela do site conceito da Laranjeira Vaz: “Todo conflito merece um ponto final”" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <dl class="case__fichas" data-case-ctn>
+        <div><dt class="rotulo">Tipo</dt><dd>Site conceito</dd></div>
+        <div><dt class="rotulo">Setor</dt><dd>Direito</dd></div>
+        <div><dt class="rotulo">Entrega</dt><dd>Design e desenvolvimento</dd></div>
+        <div><dt class="rotulo">Tom</dt><dd>Calmo, claro, sem juridiquês</dd></div>
+      </dl>
+      <div class="case__blocos">
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o desafio )</h3>
+          <p>Advocacia costuma parecer fria e distante. A ideia foi passar calma e confiança, e chamar para uma conversa, não para uma consulta.</p>
+        </section>
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o que a gente fez )</h3>
+          <ul>
+            <li>Serifa clássica, com o ponto final em dourado como assinatura</li>
+            <li>Luz de fim de tarde atravessando a persiana</li>
+            <li>Texto direto: escuta primeiro, explica e conduz até o fim</li>
+            <li>“Agendar uma conversa” já na primeira tela</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <!-- 9 · Arena 807 -->
+    <article class="case__item" data-case-item data-nome="Arena 807" style="--cor: var(--p-arena)" hidden>
+      <header class="case__cabeca">
+        <div>
+          <h2 class="case__nome" id="case-nome-8" data-case-h>Arena 807</h2>
+          <p class="rotulo case__oque" data-case-p>Site · arena de futevôlei</p>
+        </div>
+        <p class="case__resumo" data-case-p>Site da Arena 807, um complexo de esportes de areia em Barcelona, na Serra (ES): futevôlei, beach tennis, vôlei, funcional e fit dance.</p>
+      </header>
+      <figure class="case__capa" data-case-janela><img src="/img/p-arena-1280.webp" alt="Primeira tela do site da Arena 807: “O jogo começa na areia.” sobre a quadra vista de cima" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <dl class="case__fichas" data-case-ctn>
+        <div><dt class="rotulo">Tipo</dt><dd>Site</dd></div>
+        <div><dt class="rotulo">Setor</dt><dd>Esporte e lazer</dd></div>
+        <div><dt class="rotulo">Entrega</dt><dd>Design e desenvolvimento</dd></div>
+        <div><dt class="rotulo">Onde</dt><dd>Serra · ES</dd></div>
+      </dl>
+      <div class="case__blocos">
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o desafio )</h3>
+          <p>Mostrar a arena de verdade, a areia, o bar e o deck, e transformar a visita em aluno, em evento e em turma de escola.</p>
+        </section>
+        <section class="case__bloco" data-case-ctn>
+          <h3 class="rotulo">( o que a gente fez )</h3>
+          <ul>
+            <li>Abertura com vídeo aéreo da arena</li>
+            <li>Tour pela casa: fachada, quadras, área coberta e deck</li>
+            <li>Cinco modalidades, com turmas por nível e atalho para o WhatsApp</li>
+            <li>Avaliação gratuita na areia como porta de entrada</li>
+            <li>Eventos, visitas escolares, horários e mapa</li>
+          </ul>
+        </section>
+      </div>
+      <div class="case__galeria" data-case-ctn>
+        <img src="/img/case-arena-1.webp" alt="Seção de modalidades do site da Arena 807: beach tennis, com uma jogadora na areia ao pôr do sol" width="1280" height="720" loading="lazy" decoding="async">
+        <img src="/img/case-arena-2.webp" alt="Seção de visitas escolares do site da Arena 807, com crianças jogando na areia" width="1280" height="720" loading="lazy" decoding="async">
+      </div>
+    </article>
+
+    <footer class="case__pe">
+      <button class="case__proximo" type="button" data-case-prox>
+        <span class="rotulo">( próximo projeto )</span>
+        <span class="case__proximo-nome"><span data-case-prox-nome>DASH</span> <span class="seta" aria-hidden="true"><svg viewBox="0 0 14 14"><use href="#seta"/></svg><svg viewBox="0 0 14 14"><use href="#seta"/></svg></span></span>
+      </button>
+      <a class="pilula pilula--cheia" href="https://wa.me/5521992217782?text=Oi!%20Vim%20pelo%20site%20da%20piq." target="_blank" rel="noopener" data-whatsapp>
+        <span class="pilula__fundo" aria-hidden="true"></span>
+        <span>Quero um projeto assim</span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 14 14"><use href="#seta"/></svg><svg viewBox="0 0 14 14"><use href="#seta"/></svg></span>
+      </a>
+    </footer>
+  </div>
+</dialog>
